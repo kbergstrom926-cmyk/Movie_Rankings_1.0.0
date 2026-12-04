@@ -1,0 +1,71 @@
+# My Movie Rankings 1.0.0: release guide
+
+## What's in this folder
+
+| File | What it does |
+|---|---|
+| `index.html` | The app itself, with your TMDB key and Firebase details already filled in |
+| `privacy.html` | Privacy policy and account deletion page (needed for the Play Store) |
+| `manifest.webmanifest` | Lets phones install it as an app with its name and icon |
+| `sw.js` | Makes it open fast and show a friendly screen when offline |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | App icons |
+| `_headers` | Tells Netlify how to serve the files |
+| `firestore.rules` | Security rules to paste into Firebase |
+
+## 1. Before you upload: two quick edits
+1. In `privacy.html`, replace both `YOUR-EMAIL@example.com` with a real email address people can contact you on.
+2. Firebase console > **Firestore Database** > **Rules**: delete what's there, paste everything from `firestore.rules`, click **Publish**. (This version adds one line so "Delete my account" can free up your username.)
+
+## 2. Upload to your site
+Your site now needs **all** the files, not just `index.html`.
+1. Open your GitHub repository and click **Add file > Upload files**.
+2. Drag in every file from this folder, including `_headers` (on a Mac, press Cmd+Shift+. in Finder if you can't see it). Replace the old `index.html` when asked.
+3. Click **Commit changes**. Netlify publishes the update in about a minute.
+
+## 3. Reinstall on your phone
+- **iPhone:** delete the old home-screen icon, open your site in **Safari**, tap Share > **Add to Home Screen**. You'll now get the crown icon and the name "Rankings".
+- **Android:** open your site in **Chrome**, tap the menu > **Install app** (or Add to Home screen).
+
+Your account and rankings are stored in Firebase, so nothing is lost when you reinstall.
+
+## Releasing future updates
+1. Upload the new `index.html` to GitHub as above.
+2. In `sw.js`, change `mr-1.0.0` to the next number (for example `mr-1.0.1`) and upload that too. This makes phones pick up the new version straight away.
+
+---
+
+## Publishing on the Google Play Store
+
+The app is a web app, so it goes on Google Play wrapped in a "Trusted Web Activity": an Android app that opens your site full screen with no browser bar. Your site stays the single version, so updates you upload to GitHub reach Play Store users too, without resubmitting.
+
+### Costs and timeline
+- **$25 one-off** Google Play developer registration, plus ID verification.
+- New personal developer accounts (created after 13 November 2023) must run a **closed test with at least 12 testers, opted in continuously for 14 days**, before applying for production. Plan on roughly **3 weeks** from first upload to public launch.
+- Internal testing and open testing **don't count** toward the 14 days; it has to be the closed testing track.
+- Don't pay for testers: that breaks Play policy. Friends and family with Android phones work fine.
+
+### Step by step
+1. **Create the developer account** at play.google.com/console (choose Personal, pay $25, verify your identity).
+2. **Package the app:** go to **pwabuilder.com**, enter your site's address, then choose **Package for stores > Android**. Set the package ID (for example `com.yourname.movierankings`), app name "My Movie Rankings", and keep signing on "New". Download the zip. **Keep the signing key file and its passwords somewhere safe**: you need them for every future update.
+3. **Prove you own the site:** the zip contains `assetlinks.json`. Create a folder called `.well-known` in your GitHub repo and upload it there, so it's live at `https://your-site/.well-known/assetlinks.json`. Without this, the app shows a browser address bar.
+4. **Create the app in Play Console** and fill in **App content**:
+   - Privacy policy: `https://your-site/privacy.html`
+   - Data safety: you collect email address, user IDs (username) and app activity (rankings and lists); data is encrypted in transit; users can request deletion. Account deletion URL: `https://your-site/privacy.html#delete-account`
+   - Content rating questionnaire (Entertainment; no violence or user chat beyond usernames)
+   - Target audience: 13+
+   - Ads: none
+5. **Store listing:** short description, full description, the 512px icon (`icon-512.png`), a 1024×500 feature graphic, and at least 2 phone screenshots (screenshots of the app on your phone work well).
+6. **Closed test:** upload the `.aab` file from PWABuilder to **Testing > Closed testing**, add your 12+ testers' Google emails, and send them the opt-in link. Keep them opted in for 14 days.
+7. **Apply for production** from the Dashboard once the 14 days are up, answering Google's questions about the test. After approval, roll out to production. Review usually takes a few days.
+
+### Things to know
+- **TMDB:** its free API is for non-commercial use. Keep the app free with no ads, and keep the TMDB credit line. If you ever want to charge or show ads, you'll need TMDB's commercial terms first.
+- **Apple App Store:** much harder for a web app. It needs a Mac, a $99/year developer account and a native wrapper, and Apple often rejects apps that are mainly a website. The Add to Home Screen version works well on iPhone in the meantime.
+
+## Privacy notes
+- Friends can only see your lists if you're friends AND "Friends can see my lists" is on in Settings.
+- Logging in with a username works by looking up the email stored for it, so someone who knows an exact username could find the email behind it.
+- The Firebase web details in `index.html` are meant to be public; the rules are what protect people's data.
+
+## Credits
+This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming data by JustWatch.
