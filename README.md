@@ -1,4 +1,16 @@
-# My Movie Rankings 1.0.0: release guide
+# My Movie Rankings 1.1.0: release guide
+
+## What's new in 1.1.0
+- Film and series posters in the popups you open from search and the watchlist.
+- Scores between two neighbours use whole numbers first, then halves, then quarters, then single decimals.
+- For you shows each pick in one genre only (its main genre). Series get proper TV genres.
+- "View my list" while scoring has a floating "Close and rank" button and marks where your film would land. Your typed score is kept.
+- Extra iPhone icon files so the home-screen icon shows on every iPhone.
+- Shared films show the sender's score and rank.
+- Only one title can hold the top score. A new one pushes the old one to second.
+- "Hide documentaries, specials and shorts" checkbox. Numbers stay in order with no gaps.
+- "Spread scores" button with a before and after preview and Undo, plus a gentle suggestion when scores bunch up.
+- First-time tips on every page, with Skip and Next. Settings has "Show the tips again".
 
 ## What's in this folder
 
@@ -8,7 +20,7 @@
 | `privacy.html` | Privacy policy and account deletion page (needed for the Play Store) |
 | `manifest.webmanifest` | Lets phones install it as an app with its name and icon |
 | `sw.js` | Makes it open fast and show a friendly screen when offline |
-| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | App icons |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `apple-touch-icon-precomposed.png`, `apple-touch-icon-152.png`, `apple-touch-icon-167.png` | App icons (the extra apple ones make the icon show on older iPhones) |
 | `_headers` | Tells Netlify how to serve the files |
 | `firestore.rules` | Security rules to paste into Firebase |
 
@@ -30,7 +42,7 @@ Your account and rankings are stored in Firebase, so nothing is lost when you re
 
 ## Releasing future updates
 1. Upload the new `index.html` to GitHub as above.
-2. In `sw.js`, change `mr-1.0.0` to the next number (for example `mr-1.0.1`) and upload that too. This makes phones pick up the new version straight away.
+2. In `sw.js`, change `mr-1.1.0` to the next number (for example `mr-1.1.1`) and upload that too. This makes phones pick up the new version straight away.
 
 ---
 

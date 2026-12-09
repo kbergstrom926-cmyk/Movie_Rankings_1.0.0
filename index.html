@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>My Movie Rankings</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><!--pwa--><meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="Rankings"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><!--/pwa--><meta name="description" content="Rank every film and series you watch, compare with friends and find what to watch next.">
+<title>My Movie Rankings</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><!--pwa--><meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="Rankings"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2"><link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon-167.png?v=2"><link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152.png?v=2"><link rel="apple-touch-icon-precomposed" href="/apple-touch-icon-precomposed.png?v=2"><!--/pwa--><meta name="description" content="Rank every film and series you watch, compare with friends and find what to watch next.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap">
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--ink:#15171f;--mute:#6b7080;--line:#e6e4dd;--gold:#a86f00;--goldbg:#fdf1d0;--on:#fff;--fd:"Bricolage Grotesque",Georgia,serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -107,6 +107,14 @@ input,select,textarea{font-size:16px!important}
 .tact{margin-left:12px;background:transparent;border:1.5px solid currentColor;color:inherit;border-radius:10px;padding:4px 12px;font:700 13px system-ui,sans-serif;cursor:pointer}
 .sheet h2{padding-right:76px}.prow{position:relative}
 .splash{display:flex;flex-direction:column;align-items:center;margin-top:28vh;gap:14px;animation:fi .4s}.splash img{border-radius:20px;animation:pulse 1.6s ease-in-out infinite}.splash p{font:700 20px var(--fd);color:var(--mute);margin:0}@keyframes pulse{50%{transform:scale(1.07)}}
+.phd{display:flex;gap:14px;align-items:center;margin:0 0 10px}.phd>div{min-width:0;flex:1}.phd img,.phd .pst{width:70px;height:105px;border-radius:10px;object-fit:cover;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.3);font-size:22px}.phd.sm img,.phd.sm .pst{width:50px;height:75px;font-size:17px}.phd h2{margin:0}
+.stick{position:sticky;bottom:-22px;margin:10px -22px -22px;padding:14px 22px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(0,0,0,0),var(--card) 34%);z-index:4}.stick .btn{width:100%;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.chk{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font-size:13px;color:var(--mute);cursor:pointer}.chk input{width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--gold)}
+.shnote{display:flex;gap:10px;align-items:center;background:var(--goldbg);border-radius:14px;padding:10px 12px;margin:4px 0 12px}.shnote>div{flex:1;min-width:0}.shnote b{display:block;font-size:15px}.shnote small{color:var(--mute);font-size:13px}
+.nudge{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:14px;margin:0 0 14px;font-size:14px}.nudge b{display:block;margin-bottom:2px}.nudge .two{margin:10px 0 0}
+.tut{position:fixed;inset:0;z-index:200}.tut .hole{position:fixed;border-radius:16px;box-shadow:0 0 0 200vmax rgba(8,10,16,.66);transition:left .35s cubic-bezier(.22,1,.36,1),top .35s cubic-bezier(.22,1,.36,1),width .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.tut .bub{position:fixed;left:16px;right:16px;margin:0 auto;max-width:400px;background:var(--card);color:var(--ink);border-radius:20px;padding:16px 18px 14px;box-shadow:0 18px 44px rgba(0,0,0,.45);transition:top .35s cubic-bezier(.22,1,.36,1),bottom .35s cubic-bezier(.22,1,.36,1)}.tut .bub small{color:var(--gold);font-weight:700;font-size:12px}.tut .bub b{display:block;font:700 19px var(--fd);margin:2px 0 4px}.tut .bub p{margin:0 0 12px;font-size:15px;color:var(--mute)}.tut .tbt{display:flex;justify-content:space-between;gap:10px}.tut .tbt .btn{min-width:96px}
+.dots{display:flex;gap:5px;align-items:center}.dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .25s,background .25s}.dots i.on{width:18px;background:var(--gold)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -138,7 +146,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){const o=document.qu
 addEventListener("offline",()=>toast("You’re offline. Changes will sync when you’re back."));addEventListener("online",()=>toast("Back online"));
 if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 const T=async(p,q="")=>{const r=await fetch(TM+p+"?api_key="+TMDB_KEY+"&language=en-US"+q);if(!r.ok)throw r.status;return r.json()};
-let SCALE=100,movies=[],tab="film",L={film:[],series:[]},SC={film:100,series:100},me={name:""},S={theme:"auto",region:"",share:true,loginName:true},FR={friends:[],inbox:[],q:""},store=null,unsub=[],proc=new Set(),W=[],U=[],NI=[],FG=[],gf="",wkind="film",filter="",timer=null,sheetId=0,ovMode=null,reopen=false;
+let SCALE=100,movies=[],tab="film",L={film:[],series:[]},SC={film:100,series:100},me={name:""},S={theme:"auto",region:"",share:true,loginName:true,hx:false,tut:{},spN:{}},FR={friends:[],inbox:[],q:""},store=null,unsub=[],proc=new Set(),W=[],U=[],NI=[],FG=[],gf="",wkind="film",filter="",timer=null,sheetId=0,ovMode=null,reopen=false;
 const $=s=>document.querySelector(s);
 const uid=()=>Math.random().toString(36).slice(2,10);
 const r2=x=>Math.round(x*100)/100;
@@ -152,7 +160,14 @@ const ti=$("#t"),sg=$("#sg");
 // ---- scoring helpers
 const tier=n=>n<150?100:n<1500?1000:10000;
 function checkScale(){const t=tier(movies.length);if(t<=SCALE)return 0;const old=SCALE,f=t/old;movies.forEach(m=>m.score=r2(m.score*f));SCALE=t;return old}
-function tidy(){movies.forEach((m,i)=>{if(Number.isInteger(m.score))return;const lo=movies[i+1]?movies[i+1].score:-1,hi=movies[i-1]?movies[i-1].score:SCALE+1;for(const v of [Math.round(m.score),Math.floor(m.score),Math.ceil(m.score)])if(v>lo&&v<hi&&v>=0&&v<=SCALE){m.score=v;break}})}
+// between two scores, use the simplest number that fits: whole, then halves, then quarters, then decimals
+const STEPS=[1,.5,.25,.1,.05,.01];
+const stepOf=v=>{for(const s of STEPS)if(Math.abs(v/s-Math.round(v/s))<1e-6)return s;return .001};
+function nice(lo,hi,pref){if(hi-lo<=1e-9)return lo;for(const s of STEPS){const a=Math.floor(lo/s+1e-9)+1,b=Math.ceil(hi/s-1e-9)-1;if(a<=b)return r2(Math.max(a,Math.min(b,Math.round(pref/s)))*s)}return r2((lo+hi)/2)}
+function tidy(){movies.forEach((m,i)=>{if(Number.isInteger(m.score))return;const lo=movies[i+1]?movies[i+1].score:-1,hi=movies[i-1]?movies[i-1].score:SCALE+1;if(hi<=lo)return;const v=nice(lo,hi,m.score);if(v>=0&&v<=SCALE&&stepOf(v)>stepOf(m.score))m.score=v})}
+// only one title can hold the top score: a new one pushes the old one into second place
+function fix100(m){let tops=movies.filter(x=>x.score>=SCALE);if(tops.length<2)return;if(m&&tops.includes(m))tops=[m,...tops.filter(x=>x!==m)];const rest=movies.filter(x=>!tops.includes(x)),lo=rest.length?rest[0].score:0;let prev=SCALE;tops.forEach((x,k)=>{if(!k){x.score=SCALE;return}x.score=nice(Math.min(lo,prev),prev,prev);prev=x.score});movies=[...tops,...rest]}
+const vis=()=>S.hx?movies.filter(m=>!m.x):movies;
 function place(m,up){movies=movies.filter(x=>x!==m);let j=movies.findIndex(x=>up?x.score<=m.score:x.score<m.score);if(j<0)j=movies.length;movies.splice(j,0,m)}
 function celebrate(icon,title,sub){
   const b=h("div",{class:"cele"},h("div",{class:"ci"},icon),h("b",{},title),sub?h("span",{},sub):"");document.body.append(b);
@@ -166,12 +181,15 @@ function afterAdd(m){sync();const tot=L.film.length+L.series.length;
   if(tot===1)celebrate("🎬","Your first ranking!",parts(m.title)[0]+" is on the board");
   else if(movies[0]===m&&movies.length>1)topCele(m);
   else if([10,25,50,100,250,500,1000].includes(tot))celebrate("🎉",tot+" ranked","Your list is really taking shape")}
-function setScore(m,v){v=r2(Math.max(0,Math.min(SCALE,v)));if(isNaN(v)||v===m.score)return;const up=v>m.score,wasTop=movies[0]===m;m.score=v;place(m,up);save();render();if(!wasTop&&movies[0]===m&&movies.length>1)topCele(m)}
-const fit=(hi,lo,pref)=>{hi=Math.min(SCALE,hi);lo=Math.max(0,lo);if(hi<=lo)return lo;if(pref>lo&&pref<hi)return pref;return r2((lo+hi)/2)};
-function hop(m,i,d){const n=movies[i+d];if(!n)return;let hi,lo,pref;
-  if(d<0){const p=movies[i-2];lo=n.score;hi=p?p.score:SCALE;pref=n.score+1;if(p&&hi<=lo){p.score=r2(Math.min(movies[i-3]?movies[i-3].score:SCALE,p.score+.2));hi=p.score}}
-  else{const q=movies[i+2];hi=n.score;lo=q?q.score:0;pref=n.score-1;if(q&&hi<=lo){n.score=r2(Math.min(movies[i-1]?movies[i-1].score:SCALE,n.score+.2));hi=n.score}}
-  const wasTop=i===0;m.score=fit(hi,lo,pref);movies.splice(i,1);movies.splice(i+d,0,m);save();render();if(!wasTop&&movies[0]===m)topCele(m)}
+function setScore(m,v){v=r2(Math.max(0,Math.min(SCALE,v)));if(isNaN(v)||v===m.score)return;const up=v>m.score,wasTop=movies[0]===m;m.score=v;place(m,up);fix100(m);save();render();if(!wasTop&&movies[0]===m&&movies.length>1)topCele(m)}
+// move m directly above or below n, picking the simplest score that fits between its new neighbours
+function hop(m,n,above){if(!n||n===m)return;const wasTop=movies[0]===m,rest=movies.filter(x=>x!==m),j=rest.indexOf(n);if(j<0)return;
+  const ins=above?j:j+1,hiI=rest[ins-1],loI=rest[ins];let hi=hiI?hiI.score:SCALE,lo=loI?loI.score:0;
+  const raise=()=>{if(!hiI||hi>lo)return;const up=rest[ins-2],lim=up?up.score:SCALE;for(const d of [.5,.25,.1,.05,.01])if(hiI.score+d<lim||(!up&&hiI.score+d<=SCALE)){hiI.score=r2(hiI.score+d);break}hi=hiI.score};
+  const lower=()=>{if(!loI||hi>lo)return;const dn=rest[ins+1],lim=dn?dn.score:0;for(const d of [.5,.25,.1,.05,.01])if(loI.score-d>lim||(!dn&&loI.score-d>=0)){loI.score=r2(loI.score-d);break}lo=loI.score};
+  if(above){raise();lower()}else{lower();raise()}
+  m.score=!hiI&&lo>=SCALE?SCALE:nice(lo,hi,above?n.score+1:n.score-1);
+  movies=rest;movies.splice(ins,0,m);fix100(m);save();render();if(!wasTop&&movies[0]===m)topCele(m)}
 
 // ---- storage: everything is saved to your account in Firebase
 function sync(){if(L[tab]){L[tab]=movies;SC[tab]=SCALE}}
@@ -181,22 +199,23 @@ function persist(){if(!UID||!fb||!loaded)return;const {F,db}=fb,cl=o=>JSON.parse
   F.setDoc(dr("data","misc"),cl({scale:SC.film,scaleS:SC.series,watch:W,unr:U,ni:NI,fg:FG,recG,S})).catch(()=>{})}
 function save(){sync();clearTimeout(timer);timer=setTimeout(persist,300)}
 addEventListener("pagehide",()=>{sync();persist()});document.addEventListener("visibilitychange",()=>{if(document.hidden){sync();persist()}});
-const clean=a=>(Array.isArray(a)?a:[]).filter(m=>m&&typeof m.title==="string").map(m=>({id:String(m.id),title:String(m.title),score:Number(m.score)||0,show:typeof m.show==="string"?m.show:undefined,season:Number(m.season)||undefined,seasons:Number(m.seasons)||undefined,tmdb:Number(m.tmdb)||undefined,g:Array.isArray(m.g)?m.g.map(String).slice(0,3):undefined,d:typeof m.d==="string"?m.d:undefined,c:Array.isArray(m.c)?m.c.map(String).slice(0,3):undefined,info:m.info&&typeof m.info==="object"?m.info:undefined,poster:typeof m.poster==="string"?m.poster:undefined}));
-function load(d){if(d&&Array.isArray(d.movies)){L.film=clean(d.movies);L.series=clean(d.series);SC.film=Number(d.scale)>=100?Number(d.scale):100;SC.series=Number(d.scaleS)>=100?Number(d.scaleS):100;W=Array.isArray(d.watch)?d.watch.filter(w=>w&&typeof w.title==="string").map(w=>({id:String(w.id),title:String(w.title),kind:w.kind==="series"?"series":"film",n:Number(w.n)||undefined,tmdb:Number(w.tmdb)||undefined,poster:typeof w.poster==="string"?w.poster:undefined,added:Number(w.added)||undefined,info:w.info&&typeof w.info==="object"?w.info:undefined})):[];NI=Array.isArray(d.ni)?d.ni.filter(u=>u&&typeof u.title==="string").map(u=>({id:String(u.id),title:String(u.title),kind:u.kind==="series"?"series":"film",tmdb:Number(u.tmdb)||undefined,poster:typeof u.poster==="string"?u.poster:undefined,added:Number(u.added)||undefined})):[];FG=Array.isArray(d.fg)?d.fg.filter(g=>GO.includes(g)):[];U=Array.isArray(d.unr)?d.unr.filter(u=>u&&typeof u.title==="string").map(u=>({id:String(u.id),title:String(u.title),kind:u.kind==="series"?"series":"film",tmdb:Number(u.tmdb)||undefined,poster:typeof u.poster==="string"?u.poster:undefined,added:Number(u.added)||undefined})):[];if(d.recG&&typeof d.recG==="object"){recG={film:d.recG.film||null,series:d.recG.series||null};["film","series"].forEach(kk=>{const gg=recG[kk]&&recG[kk].g;if(gg)Object.values(gg).forEach(a=>(a||[]).forEach(r=>{if(r&&r.tmdb)META[r.title]={id:r.tmdb,poster:r.poster,k:kk}}))})};if(d.me&&typeof d.me==="object"){const nv=String(d.me.name||"").slice(0,30);if(nv||!me.name)me={name:nv}};if(d.S&&typeof d.S==="object"){S={theme:["light","dark"].includes(d.S.theme)?d.S.theme:"auto",region:typeof d.S.region==="string"?d.S.region:"",share:d.S.share!==false,loginName:d.S.loginName!==false};applyTheme(S.theme);REGION=S.region||devRegion}movies=L[tab]||movies;SCALE=SC[tab]||SCALE;[...W,...U,...NI].forEach(x=>{if(x.tmdb)META[x.title]={id:x.tmdb,poster:x.poster,k:x.kind}});L.series.forEach(m=>{if(m.show&&m.tmdb&&!META[m.show])META[m.show]={id:m.tmdb,poster:m.poster,k:"series"}});L.film.forEach(m=>{if(m.tmdb)META[m.title]={id:m.tmdb,poster:m.poster,k:"film"}});render()}}
+const clean=a=>(Array.isArray(a)?a:[]).filter(m=>m&&typeof m.title==="string").map(m=>({id:String(m.id),title:String(m.title),score:Number(m.score)||0,show:typeof m.show==="string"?m.show:undefined,season:Number(m.season)||undefined,seasons:Number(m.seasons)||undefined,tmdb:Number(m.tmdb)||undefined,g:Array.isArray(m.g)?m.g.map(String).slice(0,3):undefined,d:typeof m.d==="string"?m.d:undefined,c:Array.isArray(m.c)?m.c.map(String).slice(0,3):undefined,info:m.info&&typeof m.info==="object"?m.info:undefined,poster:typeof m.poster==="string"?m.poster:undefined,x:typeof m.x==="string"?m.x:undefined}));
+function load(d){if(d&&Array.isArray(d.movies)){L.film=clean(d.movies);L.series=clean(d.series);SC.film=Number(d.scale)>=100?Number(d.scale):100;SC.series=Number(d.scaleS)>=100?Number(d.scaleS):100;W=Array.isArray(d.watch)?d.watch.filter(w=>w&&typeof w.title==="string").map(w=>({id:String(w.id),title:String(w.title),kind:w.kind==="series"?"series":"film",n:Number(w.n)||undefined,tmdb:Number(w.tmdb)||undefined,poster:typeof w.poster==="string"?w.poster:undefined,added:Number(w.added)||undefined,info:w.info&&typeof w.info==="object"?w.info:undefined})):[];NI=Array.isArray(d.ni)?d.ni.filter(u=>u&&typeof u.title==="string").map(u=>({id:String(u.id),title:String(u.title),kind:u.kind==="series"?"series":"film",tmdb:Number(u.tmdb)||undefined,poster:typeof u.poster==="string"?u.poster:undefined,added:Number(u.added)||undefined})):[];FG=Array.isArray(d.fg)?d.fg.filter(g=>GO.includes(g)):[];U=Array.isArray(d.unr)?d.unr.filter(u=>u&&typeof u.title==="string").map(u=>({id:String(u.id),title:String(u.title),kind:u.kind==="series"?"series":"film",tmdb:Number(u.tmdb)||undefined,poster:typeof u.poster==="string"?u.poster:undefined,added:Number(u.added)||undefined})):[];if(d.recG&&typeof d.recG==="object"){recG={film:d.recG.film||null,series:d.recG.series||null};["film","series"].forEach(kk=>{const gg=recG[kk]&&recG[kk].g;if(gg)Object.values(gg).forEach(a=>(a||[]).forEach(r=>{if(r&&r.tmdb)META[r.title]={id:r.tmdb,poster:r.poster,k:kk}}))})};if(d.me&&typeof d.me==="object"){const nv=String(d.me.name||"").slice(0,30);if(nv||!me.name)me={name:nv}};if(d.S&&typeof d.S==="object"){S={theme:["light","dark"].includes(d.S.theme)?d.S.theme:"auto",region:typeof d.S.region==="string"?d.S.region:"",share:d.S.share!==false,loginName:d.S.loginName!==false,hx:!!d.S.hx,tut:d.S.tut&&typeof d.S.tut==="object"?d.S.tut:{},spN:d.S.spN&&typeof d.S.spN==="object"?d.S.spN:{}};applyTheme(S.theme);REGION=S.region||devRegion}movies=L[tab]||movies;SCALE=SC[tab]||SCALE;[...W,...U,...NI].forEach(x=>{if(x.tmdb)META[x.title]={id:x.tmdb,poster:x.poster,k:x.kind}});L.series.forEach(m=>{if(m.show&&m.tmdb&&!META[m.show])META[m.show]={id:m.tmdb,poster:m.poster,k:"series"}});L.film.forEach(m=>{if(m.tmdb)META[m.title]={id:m.tmdb,poster:m.poster,k:"film"}});render()}}
 
 // ---- list
 function tile(m){if(m.poster)return h("img",{class:"pst",src:IMG+"w185"+m.poster,alt:""});let s=0;for(const c of m.title)s=(s*31+c.charCodeAt(0))%360;
   const ini=parts(m.title)[0].split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)&&!/^(the|a|an|of)$/i.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"🎬";
   const t=h("span",{class:"pst"},ini);t.style.background="linear-gradient(160deg,hsl("+s+",50%,40%),hsl("+((s+40)%360)+",55%,24%))";return t}
+function phead(lab,label,poster,sub,small){const [n,y]=parts(label);return h("div",{class:"phd"+(small?" sm":"")},poster?h("img",{src:IMG+"w185"+poster,alt:""}):tile({title:label}),h("div",{},h("p",{class:"lab",style:"margin:0 0 2px"},lab),h("h2",{},n),h("p",{class:"sub",style:"margin:2px 0 0"},sub!=null?sub:y)))}
 const name=(m)=>{const [n,y]=parts(m.title);return h("span",{class:"tt"},h("b",{},n),h("small",{},y))};
 function render(){if(peek){if(ovMode){const mm=movies.find(x=>x.id===ovMode.id),info=ovMode.t==="info";reopen=true;if(!mm)closeOv();else if(info)openInfo(mm);else openRank(mm);reopen=false}return}
-  $("#h1").textContent={film:"My Films",series:"My Series",watch:"Watchlist",recs:"For You",friends:"Friends",me:"Me"}[tab];const oth=tab==="friends"||tab==="me"||tab==="recs";$("#ranks").hidden=oth;$("#other").hidden=!oth;ti.placeholder=tab==="watch"?"Add a film or series to watch…":tab==="series"?"Search a series…":"Search a film you’ve watched…";renderNav();$("#gbar").replaceChildren(...gbar());$("#hd").textContent=tab==="watch"?"Your watchlist":"Your ranking";if(tab!=="watch"){$("#wk").replaceChildren();$("#list").className="list"}if(tab==="watch"){renderWatch();return}if(oth){$("#count").textContent="";renderOther();return}
+  $("#h1").textContent={film:"My Films",series:"My Series",watch:"Watchlist",recs:"For You",friends:"Friends",me:"Me"}[tab];const oth=tab==="friends"||tab==="me"||tab==="recs";$("#ranks").hidden=oth;$("#other").hidden=!oth;ti.placeholder=tab==="watch"?"Add a film or series to watch…":tab==="series"?"Search a series…":"Search a film you’ve watched…";renderNav();$("#gbar").replaceChildren(...gbar());$("#hd").textContent=tab==="watch"?"Your watchlist":"Your ranking";if(tab!=="watch"){$("#wk").replaceChildren();$("#list").className="list"}if(tab==="watch"){renderWatch();maybeTut();return}if(oth){$("#count").textContent="";renderOther();maybeTut();return}
   tidy();
   if(ovMode){const mm=movies.find(x=>x.id===ovMode.id),info=ovMode.t==="info";reopen=true;if(!mm)closeOv();else if(info)openInfo(mm);else openRank(mm);reopen=false}
-  const u=tab==="series"?[" season"," seasons","Rank every season of every series you’ve watched."]:[" film"," films","Rank every film you’ve watched."];$("#count").textContent=movies.length?movies.length+(movies.length===1?u[0]:u[1])+" ranked, scored out of "+SCALE:u[2];
-  const rows=movies.map((m,i)=>[m,i]).filter(([m])=>(!filter||m.title.toLowerCase().includes(filter))&&(!gf||(m.g||[]).includes(gf))).map(([m,i])=>h("div",{class:"row",onclick:()=>openRank(m)},h("span",{class:"rk"},String(i+1)),tile(m),name(m),h("span",{class:"sc"},String(m.score))));
+  const V=vis(),hid=movies.length-V.length,u=tab==="series"?[" season"," seasons","Rank every season of every series you’ve watched."]:[" film"," films","Rank every film you’ve watched."];$("#count").textContent=movies.length?movies.length+(movies.length===1?u[0]:u[1])+" ranked, scored out of "+SCALE+(hid?" · "+hid+" hidden":""):u[2];
+  const rows=V.map((m,i)=>[m,i]).filter(([m])=>(!filter||m.title.toLowerCase().includes(filter))&&(!gf||(m.g||[]).includes(gf))).map(([m,i])=>h("div",{class:"row",onclick:()=>openRank(m)},h("span",{class:"rk"},String(i+1)),tile(m),name(m),m.x?h("small",{class:"tag"},XL[m.x]):"",h("span",{class:"sc"},String(m.score))));
   $("#list").replaceChildren(...(rows.length?rows:[h("div",{class:"empty"},movies.length?"No films match.":"Nothing here yet. Search above and give your first score.")]));
-}
+  maybeTut()}
 $("#q").addEventListener("input",e=>{filter=e.target.value.toLowerCase();render()});
 
 // ---- search as you type: live results from TMDB
@@ -246,28 +265,31 @@ function tweenNum(el,oldT){const to=parseFloat(el.textContent),from=parseFloat(o
   el.animate([{transform:"scale(1.3)"},{transform:"scale(1)"}],{duration:520,easing:"cubic-bezier(.22,1,.36,1)"});
   const step=n=>{const k=Math.min(1,(n-t0)/D),ez=1-Math.pow(1-k,3);el.textContent=(from+(to-from)*ez).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step);else el.textContent=fin};requestAnimationFrame(step)}
 
+const pend={};
 function openScore(label,show,season){const dup=movies.find(x=>key(x.title)===key(label));if(dup)return openRank(dup);
-  const inp=h("input",{class:"bigin",type:"number",inputMode:"decimal",step:"any",min:0,max:SCALE,placeholder:"0–"+SCALE});
+  const inp=h("input",{class:"bigin",type:"number",inputMode:"decimal",step:"any",min:0,max:SCALE,placeholder:"0–"+SCALE,value:pend[label]||""}),V=vis();
   const go=()=>{const v=r2(+inp.value);if(inp.value===""||isNaN(v)||v<0||v>SCALE)return inp.focus();
-    const M=META[show||label]||{},m={id:uid(),title:label,score:v,tmdb:M.id,poster:M.poster};if(show){m.show=show;m.season=season;m.seasons=(SEAS[show]||[]).length||undefined;m.poster=((SEAS[show]||[]).find(x=>x.n===season)||{}).poster||M.poster}movies.push(m);place(m,false);if(!show)W=W.filter(w=>!(w.kind==="film"&&key(w.title)===key(label)));U=U.filter(u=>!(u.kind===(show?"series":"film")&&key(u.title)===key(show||label)));ti.value="";closeOv();const was=checkScale();save();render();was?openScaleNote(m,was):openRank(m);enrich();afterAdd(m)};
+    const M=META[show||label]||{},m={id:uid(),title:label,score:v,tmdb:M.id,poster:M.poster};if(show){m.show=show;m.season=season;m.seasons=(SEAS[show]||[]).length||undefined;m.poster=((SEAS[show]||[]).find(x=>x.n===season)||{}).poster||M.poster}delete pend[label];movies.push(m);place(m,false);fix100(m);if(!show)W=W.filter(w=>!(w.kind==="film"&&key(w.title)===key(label)));U=U.filter(u=>!(u.kind===(show?"series":"film")&&key(u.title)===key(show||label)));ti.value="";closeOv();const was=checkScale();save();render();was?openScaleNote(m,was):openRank(m);enrich();afterAdd(m)};
   inp.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
-  const pv=h("div",{class:"pv",hidden:true}),pr=k=>{const x=movies[k];return h("div",{class:"prow"},h("span",{class:"rk"},String(k+1)),tile(x),name(x),h("span",{class:"sc sm"},String(x.score)))};
-  inp.addEventListener("input",()=>{const v=+inp.value;pv.replaceChildren();if(inp.value===""||isNaN(v)||!movies.length){pv.hidden=true;return}pv.hidden=false;let j=movies.findIndex(x=>x.score<v);if(j<0)j=movies.length;for(let k=Math.max(0,j-2);k<j;k++)pv.append(pr(k));pv.append(h("div",{class:"you"},"Yours would be #"+(j+1)));for(let k=j;k<Math.min(movies.length,j+2);k++)pv.append(pr(k))});
-  const [n,y]=parts(label);
-  sheet(null,h("p",{class:"lab"},"Add to your ranking"),h("h2",{},n),h("p",{class:"sub"},y?y+" · Your score out of "+SCALE:"Your score out of "+SCALE),pv,inp,btn("Add to my list",go,"pri lg"),h("div",{class:"two",style:"margin-top:12px"},btn("View my list",()=>openList(label)),btn("Cancel",closeOv)));
-  document.querySelector(".ov").classList.add("top");inp.focus();setTimeout(()=>inp.focus(),80)}
-function openList(label){
-  sheet(()=>openScore(label),h("h2",{},"My list"),h("div",{class:"prows"},movies.length?movies.map((m,i)=>h("div",{class:"prow"},h("span",{class:"rk"},String(i+1)),tile(m),name(m),h("span",{class:"sc"},String(m.score)))):[h("p",{class:"sub"},"Nothing ranked yet.")]),btn("Close and score this film",()=>openScore(label),"pri lg"))}
+  const pv=h("div",{class:"pv",hidden:true}),pr=k=>{const x=V[k];return h("div",{class:"prow"},h("span",{class:"rk"},String(k+1)),tile(x),name(x),h("span",{class:"sc sm"},String(x.score)))};
+  inp.addEventListener("input",()=>{pend[label]=inp.value;const v=+inp.value;pv.replaceChildren();if(inp.value===""||isNaN(v)||!V.length){pv.hidden=true;return}pv.hidden=false;let j=V.findIndex(x=>x.score<v);if(j<0)j=V.length;for(let k=Math.max(0,j-2);k<j;k++)pv.append(pr(k));pv.append(h("div",{class:"you"},v>=SCALE&&V[0]&&V[0].score>=SCALE?"Yours would be #1 and "+parts(V[0].title)[0]+" moves to #2":"Yours would be #"+(j+1)));for(let k=j;k<Math.min(V.length,j+2);k++)pv.append(pr(k))});
+  const [n,y]=parts(label),M0=META[show||label]||{},pst=show?(((SEAS[show]||[]).find(x=>x.n===season)||{}).poster||M0.poster):M0.poster;
+  sheet(null,phead("Add to your ranking",label,pst,(y?y+" · ":"")+"Your score out of "+SCALE,1),pv,inp,btn("Add to my list",go,"pri lg"),h("div",{class:"two",style:"margin-top:12px"},btn("View my list",()=>openList(label)),btn("Cancel",closeOv)));
+  document.querySelector(".ov").classList.add("top");if(inp.value)inp.dispatchEvent(new Event("input"));inp.focus();setTimeout(()=>inp.focus(),80)}
+function openList(label){const V=vis(),v=parseFloat(pend[label]),has=!isNaN(v)&&pend[label]!=="",rows=V.map((m,i)=>h("div",{class:"prow"},h("span",{class:"rk"},String(i+1)),tile(m),name(m),h("span",{class:"sc"},String(m.score))));
+  let mark=null;if(has){let j=V.findIndex(x=>x.score<v);if(j<0)j=V.length;mark=h("div",{class:"prow me"},h("span",{class:"rk"},"→"),tile({title:label,poster:(META[label]||{}).poster}),h("span",{class:"tt"},h("b",{},parts(label)[0]),h("small",{},"Yours would land here")),h("span",{class:"sc"},String(r2(v))));rows.splice(j,0,mark)}
+  sheet(()=>openScore(label),h("h2",{},"My list"),h("p",{class:"sub"},has?"Your score of "+r2(v)+" is marked below.":"Scroll your ranking, then tap the button to get back to scoring."),h("div",{class:"prows"},rows.length?rows:[h("p",{class:"sub"},"Nothing ranked yet.")]),h("div",{class:"stick"},btn("Close and rank "+(parts(label)[0].length>22?"this":parts(label)[0]),()=>openScore(label),"pri lg")));
+  if(mark)requestAnimationFrame(()=>mark.scrollIntoView({block:"center"}))}
 function openScaleNote(m,old){sheet(()=>openRank(m),h("p",{class:"lab"},"Bigger scale"),h("h2",{},"Scores now go out of "+SCALE),h("p",{class:"sub"},"With "+movies.length+(tab==="series"?" seasons, ":" films, ")+old+" points isn’t enough to tell them apart. Every score was multiplied by "+(SCALE/old)+", so nothing has moved in your ranking."),btn("Got it",()=>openRank(m),"pri lg"))}
 function openRank(m){
-  const i=movies.indexOf(m);if(i<0)return;const rs=[];
-  for(let k=Math.max(0,i-1);k<Math.min(movies.length,i+2);k++){const x=movies[k],r=h("div",{class:"prow"+(k===i?" me":"")},h("span",{class:"rk"},String(k+1)),tile(x),name(x),h("span",{class:"sc"},String(x.score)));r.dataset.id=x.id;rs.push(r)}
-  const p=movies[i-1],n=movies[i+1],warn=(p&&p.score<m.score)||(n&&n.score>m.score)?h("p",{class:"sub"},"Placed out of score order by hand."):"";
+  if(movies.indexOf(m)<0)return;const V0=vis(),V=V0.includes(m)?V0:movies,i=V.indexOf(m),rs=[];
+  for(let k=Math.max(0,i-1);k<Math.min(V.length,i+2);k++){const x=V[k],r=h("div",{class:"prow"+(k===i?" me":"")},h("span",{class:"rk"},String(k+1)),tile(x),name(x),h("span",{class:"sc"},String(x.score)));r.dataset.id=x.id;rs.push(r)}
+  const p=V[i-1],n=V[i+1],warn=(p&&p.score<m.score)||(n&&n.score>m.score)?h("p",{class:"sub"},"Placed out of score order by hand."):"";
   const sc=h("input",{type:"number",inputMode:"decimal",step:"any",min:0,max:SCALE,value:m.score});
   sc.addEventListener("keydown",e=>{if(e.key==="Enter")setScore(m,+sc.value)});
-  sheet(rankBack,shr(itemOf(m)),h("p",{class:"lab"},"Ranking"),h("h2",{},"#"+(i+1)+" of "+movies.length),h("div",{class:"prows"},rs),warn,
+  sheet(rankBack,shr(itemOf(m)),h("p",{class:"lab"},"Ranking"),h("h2",{},"#"+(i+1)+" of "+V.length),h("div",{class:"prows"},rs),warn,
     h("div",{class:"two"},btn("▲ +1",()=>setScore(m,m.score+1),"lg"),btn("▼ −1",()=>setScore(m,m.score-1),"lg")),
-    h("div",{class:"two"},btn("⤒ Above #"+i,()=>hop(m,i,-1),"lg",i===0),btn("⤓ Below #"+(i+2),()=>hop(m,i,1),"lg",i===movies.length-1)),
+    h("div",{class:"two"},btn("⤒ Above #"+i,()=>hop(m,V[i-1],true),"lg",i===0),btn("⤓ Below #"+(i+2),()=>hop(m,V[i+1],false),"lg",i===V.length-1)),
     h("div",{class:"setrow"},h("span",{class:"sub",style:"margin:0"},"Exact score"),sc,btn("Set",()=>setScore(m,+sc.value))),
     m.show?h("div",{class:"two"},btn("Rank another season",()=>openSeasons(m.show),"sm"),btn("How it stands",()=>openStanding(m.show,m),"sm")):"",h("div",{class:"two"},btn("Info",()=>openInfo(m),"sm"),btn("Remove",()=>openConfirm(m),"danger sm")));
   ovMode={t:"rank",id:m.id};document.querySelector(".ov").classList.add("rkpop");if(!(m.info&&m.info.v===2)&&!infoBusy[m.id]&&!infoErr[m.id])loadInfo(m)}
@@ -316,7 +338,7 @@ async function openSeasons(show){
     if(sid===sheetId)openSeasons(show);return}
   const rows=SEAS[show].map(x=>{const ex=own.find(m=>m.season===x.n),i=ex?movies.indexOf(ex):-1;
     return h("div",{class:"prow"+(ex?" me":""),style:"cursor:pointer",onclick:()=>ex?openRank(ex):openScore(n+" S"+x.n+(y?" ("+y+")":""),show,x.n)},h("span",{class:"rk",style:"width:auto;min-width:36px"},"S"+x.n),tile({title:n,poster:x.poster}),h("span",{class:"tt"},h("b",{},ex?"#"+(i+1)+" of "+movies.length+" seasons":"Not ranked yet"),h("small",{},[x.date,x.eps?x.eps+" episodes":""].filter(Boolean).join(" · "))),ex?h("span",{class:"sc"},String(ex.score)):h("small",{style:"color:var(--mute)"},"Rank it"))});
-  sheet(null,shr(itemOfLabel(show,"series")),h("p",{class:"lab"},"Series"),h("h2",{},n),h("p",{class:"sub"},(y?y+" · ":"")+SEAS[show].length+" seasons. Tap one to rank it, or to see where it sits."),h("div",{class:"prows"},rows))}
+  sheet(null,shr(itemOfLabel(show,"series")),phead("Series",show,M.poster||(own[0]&&own[0].poster),(y?y+" · ":"")+SEAS[show].length+" seasons. Tap one to rank it, or to see where it sits."),h("div",{class:"prows"},rows))}
 
 function openStanding(show,m0){
   const [n]=parts(show),own=movies.filter(m=>m.show&&norm(m.show)===norm(show)),avg=r2(own.reduce((t,m)=>t+m.score,0)/own.length);
@@ -334,16 +356,20 @@ function infoBox(m,again){const d=h("div",{class:"info"}),f=m.info&&m.info.v===2
   else{if(!infoBusy[m.id])loadInfo(m).then(()=>{if(sheetId===nxt)again()});d.append(h("p",{class:"sub"},"Loading details…"))}
   return d}
 function addWatch(l,info){const k=kind(l);if(k==="film"&&cur("film").some(m=>key(m.title)===key(l)))return;if(!W.some(w=>w.kind===k&&key(w.title)===key(l)))W.unshift(mkItem(l,k));ti.value="";save();render()}
-function openWatchInfo(label){
+function shNote(sh){if(!sh)return"";const nm="@"+sh.fromName,sb=(sc,mx)=>h("span",{class:"sc",style:"--h:"+hue(sc,mx)},String(sc));
+  if(sh.score!=null)return h("div",{class:"shnote"},av(sh.fromName,36),h("div",{},h("b",{},nm+" ranked it #"+sh.rank),h("small",{},"of "+sh.of+" films, scored out of "+sh.scale)),sb(sh.score,sh.scale));
+  if(Array.isArray(sh.seasons)&&sh.seasons.length)return h("div",{class:"shnote"},av(sh.fromName,36),h("div",{},h("b",{},nm+"’s season scores"),h("small",{},sh.seasons.slice(0,8).map(x=>"S"+x.s+": "+x.score).join(" · ")+" (out of "+sh.scale+")")));
+  return h("div",{class:"shnote"},av(sh.fromName,36),h("div",{},h("b",{},"Shared by "+nm),h("small",{},"They haven’t ranked it yet")))}
+function openWatchInfo(label,sh){
   const k=kind(label),[n,y]=parts(label),kk=key(label),w=W.find(x=>x.kind===k&&key(x.title)===kk);
   const t=w||wtmp[kk+k]||(wtmp[kk+k]={id:"t"+kk+k,title:label,kind:k,tmdb:(META[label]||{}).id});
   const ex=k==="film"?cur("film").find(m=>key(m.title)===kk):null,rk=k==="series"?cur("series").filter(m=>m.show&&key(m.show)===kk).length:0;
-  sheet(null,shr(itemOfLabel(label,k)),h("p",{class:"lab"},k==="series"?"Series":"Film"),h("h2",{},n),h("p",{class:"sub"},y),
+  sheet(null,shr(itemOfLabel(label,k)),phead(k==="series"?"Series":"Film",label,(META[label]||{}).poster||t.poster,y),shNote(sh),
     ex?h("p",{class:"sub"},"You’ve already ranked this: #"+(cur("film").indexOf(ex)+1)+", scored "+ex.score+"."):rk?h("p",{class:"sub"},rk+(rk===1?" season":" seasons")+" already ranked."):"",
-    infoBox(t,()=>openWatchInfo(label)),
-    ex?btn("See in my ranking",()=>peekRank(ex,()=>openWatchInfo(label)),"pri lg"):w?btn("Remove from watchlist",()=>{W=W.filter(x=>x!==w);closeOv();save();render()},"lg"):btn("Add to watchlist",()=>{addWatch(label,t.info);closeOv()},"pri lg"),ex?"":btn("Not interested",()=>{notInt(label,k);closeOv()},"lg"),ex?"":btn("Watched, rank later",()=>{if(!U.some(u=>u.kind===k&&key(u.title)===kk))U.unshift(mkItem(label,k));save();render();closeOv()},"lg"))}
+    infoBox(t,()=>openWatchInfo(label,sh)),
+    ex?btn("See in my ranking",()=>peekRank(ex,()=>openWatchInfo(label,sh)),"pri lg"):w?btn("Remove from watchlist",()=>{W=W.filter(x=>x!==w);closeOv();save();render()},"lg"):btn("Add to watchlist",()=>{addWatch(label,t.info);closeOv()},"pri lg"),ex?"":btn("Not interested",()=>{notInt(label,k);closeOv()},"lg"),ex?"":btn("Watched, rank later",()=>{if(!U.some(u=>u.kind===k&&key(u.title)===kk))U.unshift(mkItem(label,k));save();render();closeOv()},"lg"))}
 function openWatch(w){const [n,y]=parts(w.title),s=w.kind==="series";
-  sheet(null,shr({title:w.title,kind:w.kind,tmdb:w.tmdb,poster:w.poster}),h("p",{class:"lab"},s?"Series":"Film"),h("h2",{},n),h("p",{class:"sub"},y||"On your watchlist"),infoBox(w,()=>openWatch(w)),
+  sheet(null,shr({title:w.title,kind:w.kind,tmdb:w.tmdb,poster:w.poster}),phead(s?"Series":"Film",w.title,w.poster||(META[w.title]||{}).poster,y||"On your watchlist"),infoBox(w,()=>openWatch(w)),
     btn(s?"I’ve watched a season":"I’ve watched it",()=>{setTab(s?"series":"film");if(s){if(w.n)SN[w.title]=w.n;openSeasons(w.title)}else openScore(w.title)},"pri lg"),
     btn("Watched, rank later",()=>{W=W.filter(x=>x!==w);if(!U.some(u=>u.kind===w.kind&&key(u.title)===key(w.title)))U.unshift(mkItem(w.title,w.kind));save();render();closeOv()},"lg"),btn("Remove from watchlist",()=>{W=W.filter(x=>x!==w);closeOv();save();render()},"lg"),btn("Not interested",()=>{notInt(w.title,w.kind);closeOv()},"lg"))}
 
@@ -367,43 +393,73 @@ const GO=["Action","Comedy","Drama","Thriller","Adventure","Sci-Fi","Crime","Hor
 let rkind="film",recG={film:null,series:null},recBusy2=false;const enrTry={};
 const GMAP={"Science Fiction":["Sci-Fi"],"Action & Adventure":["Action","Adventure"],"Sci-Fi & Fantasy":["Sci-Fi","Fantasy"],"War & Politics":["War"]};
 const gmap=a=>[...new Set(a.flatMap(n=>GMAP[n]||(GO.concat(["Documentary","Western"]).includes(n)?[n]:[])))].slice(0,3);
-function applyDetails(m,d,k){const cr=d.credits||{};m.g=gmap((d.genres||[]).map(x=>x.name));m.d=k==="series"?((d.created_by||[])[0]||{}).name||"":((cr.crew||[]).find(c=>c.job==="Director")||{}).name||"";m.c=(cr.cast||[]).slice(0,3).map(c=>c.name)}
+const XL={doc:"Documentary",special:"Comedy special",short:"Short",reality:"Reality",talk:"Talk show",news:"News"};
+function xType(d,k){const g=(d.genres||[]).map(x=>x.id),rt=d.runtime||0;
+  if(k==="series")return g.includes(99)?"doc":g.includes(10764)?"reality":g.includes(10767)?"talk":g.includes(10763)?"news":"";
+  if(g.includes(99))return"doc";if(rt&&rt<40)return"short";if(g.includes(35)&&g.every(x=>[35,10402,10770].includes(x))&&rt&&rt<=75)return"special";return""}
+function applyDetails(m,d,k){m.x=xType(d,k);const cr=d.credits||{};m.g=gmap((d.genres||[]).map(x=>x.name));m.d=k==="series"?((d.created_by||[])[0]||{}).name||"":((cr.crew||[]).find(c=>c.job==="Director")||{}).name||"";m.c=(cr.cast||[]).slice(0,3).map(c=>c.name)}
 var enrBusy2=false;
 async function enrich(){
   if(enrBusy2)return;sync();const todo=[];
-  ["film","series"].forEach(k=>L[k].forEach(m=>{if(m.tmdb&&!m.g&&!enrTry[k+m.tmdb])todo.push([k,m])}));
+  ["film","series"].forEach(k=>L[k].forEach(m=>{if(m.tmdb&&(!m.g||m.x===undefined)&&!enrTry[k+m.tmdb]){enrTry[k+m.tmdb]=1;todo.push([k,m])}}));
   if(!todo.length)return;enrBusy2=true;
   await Promise.all(todo.slice(0,8).map(async([k,m])=>{enrTry[k+m.tmdb]=1;try{const d=await T("/"+(k==="series"?"tv":"movie")+"/"+m.tmdb,"&append_to_response=credits");L[k].forEach(x=>{if(x.tmdb===m.tmdb)applyDetails(x,d,k)})}catch(e){}}));
   save();render();enrBusy2=false;if(todo.length>8)enrich()}
-function gbar(){if(tab!=="film"&&tab!=="series")return[];if(movies.some(m=>!m.g))setTimeout(enrich,0);
+function gbar(){if(tab!=="film"&&tab!=="series")return[];if(movies.some(m=>m.tmdb&&(!m.g||m.x===undefined)))setTimeout(enrich,0);
   const gs=[...new Set(movies.flatMap(m=>m.g||[]))].sort((a,b)=>(GO.indexOf(a)+99)%99-(GO.indexOf(b)+99)%99);
   const sel=h("select",{onchange:e=>{gf=e.target.value;render()}},h("option",{value:""},"All genres"),gs.map(g=>h("option",{value:g,selected:gf===g},g)));
-  return[h("div",{class:"ctrls",style:"margin:0 0 14px"},sel,btn("Watched, not ranked ("+U.filter(u=>u.kind===tab).length+")",openUnranked,"sm"))]}
+  const nx=movies.filter(m=>m.x).length,cb=h("input",{type:"checkbox",checked:!!S.hx,onchange:e=>{S.hx=e.target.checked;save();render()}});
+  return[nudgeCard(),h("div",{class:"ctrls",style:"margin:0 0 10px"},sel,btn("Watched, not ranked ("+U.filter(u=>u.kind===tab).length+")",openUnranked,"sm")),
+    h("div",{class:"ctrls",style:"margin:0 0 14px;align-items:center"},h("label",{class:"chk"},cb,h("span",{},"Hide "+(tab==="series"?"docs, reality and talk shows":"documentaries, specials and shorts")+(nx?" ("+nx+")":""))),btn("↕ Spread scores",openSpread2,"sm"))].filter(Boolean)}
+// ---- spread scores: same order, scores spaced evenly so harsh and generous scorers compare fairly
+let spUndo=null;
+function spreadVals(list,sz){const n=list.length,out=new Map(),lo=sz/100;if(n<2)return out;const step=(sz-lo)/(n-1);let i=0;
+  while(i<n){let j=i;while(j+1<n&&list[j+1].score===list[i].score)j++;const raw=sz-step*(i+j)/2,v=step>=1?Math.round(raw):Math.round(raw*2)/2;for(let k=i;k<=j;k++)out.set(list[k],Math.max(0,Math.min(sz,v)));i=j+1}return out}
+function crowd(){const n=movies.length;if(n<20)return null;const s=movies.map(m=>m.score).sort((a,b)=>b-a),k=Math.ceil(n*.6);let best=Infinity,at=0;
+  for(let i=0;i+k-1<n;i++){const w=s[i]-s[i+k-1];if(w<best){best=w;at=i}}const dec=movies.filter(m=>!Number.isInteger(m.score)).length/n;
+  return best<=SCALE*.15||dec>.3?{lo:s[at+k-1],hi:s[at],dec}:null}
+function nudgeCard(){const c=crowd(),d=(S.spN||{})[tab];if(!c||(d&&movies.length<d+25))return null;const noun=tab==="series"?"seasons":"films";
+  return h("div",{class:"nudge"},h("b",{},"Your scores are bunching up"),c.hi-c.lo<=SCALE*.15?"Most of your "+noun+" sit between "+c.lo+" and "+c.hi+". Spreading them out keeps the same order but makes your scores easier to tell apart and compare with friends.":"Lots of your "+noun+" now have decimal scores. Spreading them out gives everything a clean score again, in the same order.",
+    h("div",{class:"two"},btn("Spread my scores",openSpread2,"pri sm"),btn("Not now",()=>{S.spN={...(S.spN||{}),[tab]:movies.length};save();render()},"sm")))}
+function openSpread2(){sync();const noun=tab==="series"?"seasons":"films",n=movies.length;
+  const undo=spUndo&&spUndo.tab===tab?btn("Undo last spread",()=>{undoSpread();closeOv()},"lg"):"";
+  if(n<5){sheet(null,h("p",{class:"lab"},"Spread scores"),h("h2",{},"Rank a few more first"),h("p",{class:"sub"},"Spreading works once you have at least 5 "+noun+" ranked."),undo);return}
+  const mp=spreadVals(movies,SCALE),avg=a=>Math.round(a.reduce((t,x)=>t+x,0)/a.length*10)/10,before=movies.map(m=>m.score),after=movies.map(m=>mp.get(m));
+  const ex=[0,Math.floor(n/2),n-1].map(i=>movies[i]),row=m=>h("div",{class:"prow"},tile(m),name(m),h("span",{class:"sc sm"},String(m.score)),h("span",{style:"color:var(--mute)"},"→"),h("span",{class:"sc sm",style:"--h:"+hue(mp.get(m),SCALE)},String(mp.get(m))));
+  sheet(null,h("p",{class:"lab"},"Spread scores"),h("h2",{},"Spread out your scores?"),
+    h("p",{class:"sub"},"Some people score everything between 70 and 90, others use the whole scale. This keeps your order exactly the same, but spaces your scores evenly from "+SCALE+" at the top down to "+(SCALE/100)+" at the bottom."),
+    h("div",{class:"stats"},h("div",{class:"stat"},h("small",{},"Now"),h("b",{},String(avg(before))),"average, "+Math.min(...before)+" to "+Math.max(...before)),h("div",{class:"stat"},h("small",{},"After"),h("b",{},String(avg(after))),"average, "+Math.min(...after)+" to "+Math.max(...after))),
+    h("p",{class:"lab"},"For example"),h("div",{class:"prows"},ex.map(row)),
+    btn("Yes, spread my "+noun,()=>{const t=tab;spUndo={tab:t,order:movies.slice(),snap:movies.map(m=>[m,m.score])};movies.forEach(m=>m.score=mp.get(m));fix100();closeOv();save();render();toast("Scores spread out",{label:"Undo",fn:undoSpread})},"pri lg"),undo,btn("Cancel",closeOv,"lg"))}
+function undoSpread(){if(!spUndo)return;const t=spUndo.tab;sync();spUndo.snap.forEach(([m,v])=>m.score=v);const cur=L[t],arr=spUndo.order.filter(m=>cur.includes(m));
+  cur.filter(m=>!spUndo.order.includes(m)).forEach(m=>{const j=arr.findIndex(x=>x.score<m.score);arr.splice(j<0?arr.length:j,0,m)});L[t]=arr;if(tab===t)movies=arr;spUndo=null;save();render();toast("Your old scores are back")}
 function openUnranked(){const k=tab,a=U.filter(u=>u.kind===k);
   sheet(null,h("p",{class:"lab"},"Watched, not ranked yet"),h("h2",{},a.length?a.length+(k==="film"?" films":" series"):"Nothing here yet"),
     h("div",{class:"prows"},a.length?a.map(u=>h("div",{class:"prow"},tile(u),name(u),btn("Rank",()=>{closeOv();k==="film"?openScore(u.title):openSeasons(u.title)},"sm"),btn("×",()=>{U=U.filter(x=>x!==u);save();render();openUnranked()},"sm"))):[h("p",{class:"sub"},"Tap a film or series in search and choose “Watched, rank later” to keep it here.")]))}
 function openChoice(l,k){const [n,y]=parts(l),inW=W.some(w=>w.kind===k&&key(w.title)===key(l)),inU=U.some(u=>u.kind===k&&key(u.title)===key(l));
-  sheet(null,shr(itemOfLabel(l,k)),h("p",{class:"lab"},k==="series"?"Series":"Film"),h("h2",{},n),h("p",{class:"sub"},y||" "),
+  sheet(null,shr(itemOfLabel(l,k)),phead(k==="series"?"Series":"Film",l,(META[l]||{}).poster,y||" "),
     btn(k==="series"?"Rank a season":"Rank it now",()=>k==="series"?openSeasons(l):openScore(l),"pri lg"),
     btn(inW?"On your watchlist":"Add to watchlist",()=>{addWatch(l);closeOv()},"lg",inW),
     btn(inU?"Saved as watched":"Watched, rank later",()=>{U.unshift(mkItem(l,k));save();render();closeOv()},"lg",inU),btn("Not interested",()=>{notInt(l,k);closeOv()},"lg"))}
 
 // ---- recommendations tab: genre boxes, films / series switch, random mix
 const exclList=k=>[...L[k].map(m=>k==="series"?m.show:m.title),...U.filter(u=>u.kind===k).map(u=>u.title),...W.filter(w=>w.kind===k).map(w=>w.title),...NI.filter(u=>u.kind===k).map(u=>u.title)].filter(Boolean);
-const gl=()=>FG.length?GO.filter(g=>FG.includes(g)):GO,recLast={},recTry={};let lastSh=new Set();
+const SGEN=["Action","Comedy","Drama","Sci-Fi","Crime","Mystery","Animation","Family","War"],SAL={Adventure:"Action",Fantasy:"Sci-Fi",Thriller:"Mystery",Horror:"Mystery",Romance:"Drama"},GLAB={series:{Action:"Action & Adventure","Sci-Fi":"Sci-Fi & Fantasy",War:"War & Politics"}};
+const gl=k=>{k=k||"film";const base=k==="series"?GO.filter(g=>SGEN.includes(g)):GO;if(!FG.length)return base;const f=base.filter(g=>FG.includes(g)||(k==="series"&&FG.some(x=>SAL[x]===g)));return f.length?f:base},recLast={},recTry={};let lastSh=new Set();
+const mainG=(x,k)=>{const gs=gl(k);for(const id of x.genre_ids||[]){const g=gs.find(g=>GID[k][g]===id);if(g)return g}return null};
 const GID={film:{Action:28,Comedy:35,Drama:18,Thriller:53,Adventure:12,"Sci-Fi":878,Crime:80,Horror:27,Romance:10749,Animation:16,Fantasy:14,Mystery:9648,Family:10751,War:10752},series:{Action:10759,Comedy:35,Drama:18,Thriller:9648,Adventure:10759,"Sci-Fi":10765,Crime:80,Horror:9648,Romance:18,Animation:16,Fantasy:10765,Mystery:9648,Family:10751,War:10768}};
 async function genRecs(k,refresh,quiet){
   sync();recErr="";
   if(L[k].length<3){recErr="Rank at least 3 "+(k==="film"?"films":"series seasons")+" first, so I know what you like.";render();return}
   if(recBusy2)return;
   const have=(recG[k]&&recG[k].g)||{},seenK=exclList(k).map(key),avail=g=>(have[g]||[]).filter(r=>!seenK.includes(key(r.title))).length;
-  const need=gl().filter(g=>refresh||avail(g)<7);if(!need.length)return;
+  const need=gl(k).filter(g=>refresh||avail(g)<7);if(!need.length)return;
   recBusy2=true;recLast[k]=Date.now();recG[k]=recG[k]||{g:{}};render();enrich();
   const ep=k==="series"?"tv":"movie",ids=[...new Set(L[k].slice(0,10).filter(m=>m.tmdb).map(m=>m.tmdb))].slice(0,6);
   try{const pool=(await Promise.all(ids.map(id=>T("/"+ep+"/"+id+"/recommendations").then(r=>r.results).catch(()=>[])))).flat();
     await Promise.all(need.map(async g=>{const gid=GID[k][g];let c=pool.filter(x=>(x.genre_ids||[]).includes(gid)).map(x=>({x,why:"Like titles you rank highly"}));
-      try{const d=await T("/discover/"+ep,"&with_genres="+gid+"&sort_by=popularity.desc&vote_count.gte=300&page="+(1+Math.floor(Math.random()*2)));c=c.concat(d.results.map(x=>({x,why:"Popular in "+g})))}catch(e){}
-      const ks=new Set(),arr=[];c.forEach(({x,why})=>{const t=x.title||x.name,y=(x.release_date||x.first_air_date||"").slice(0,4),l=t+(y?" ("+y+")":"");if(!x.poster_path||ks.has(key(l)))return;ks.add(key(l));META[l]={id:x.id,poster:x.poster_path,k};KD[l]=k;arr.push({title:l,poster:x.poster_path,tmdb:x.id,why})});
+      const pg=1+Math.floor(Math.random()*2);await Promise.all([pg,pg+1].map(async p=>{try{const d=await T("/discover/"+ep,"&with_genres="+gid+"&sort_by=popularity.desc&vote_count.gte=300&page="+p);c=c.concat(d.results.map(x=>({x,why:"Popular in "+((GLAB[k]||{})[g]||g)})))}catch(e){}}));
+      const ks=new Set(),arr=[];c.forEach(({x,why})=>{const t=x.title||x.name,y=(x.release_date||x.first_air_date||"").slice(0,4),l=t+(y?" ("+y+")":"");if(!x.poster_path||ks.has(key(l)))return;if((x.genre_ids||[]).length&&mainG(x,k)!==g)return;ks.add(key(l));META[l]={id:x.id,poster:x.poster_path,k};KD[l]=k;arr.push({title:l,poster:x.poster_path,tmdb:x.id,why})});
       const keep=refresh?[]:(recG[k].g[g]||[]),kk=new Set(keep.map(i=>key(i.title)));recG[k].g[g]=keep.concat(arr.filter(i=>!kk.has(key(i.title)))).slice(0,14);render()}));
     save()
   }catch(e){recErr="Couldn’t get picks right now. They’ll retry shortly.";recLast[k]=Date.now()+90000}
@@ -412,19 +468,20 @@ function seenLater(l,k){if(!U.some(u=>u.kind===k&&key(u.title)===key(l)))U.unshi
 function notInt(l,k){if(!NI.some(x=>x.kind===k&&key(x.title)===key(l)))NI.unshift(mkItem(l,k));W=W.filter(w=>!(w.kind===k&&key(w.title)===key(l)));save();render()}
 function recRow(r,k){const [n,y]=parts(r.title);return h("div",{class:"row",style:"padding:8px 0;border:0",onclick:()=>openWatchInfo(r.title)},tile(r),h("span",{class:"tt"},h("b",{},n),h("small",{},[y,r.why].filter(Boolean).join(" · "))),rb("add",e=>{e.stopPropagation();KD[r.title]=k;fly(e.currentTarget.closest(".row,.prow"),"watch");addWatch(r.title)}),rb("seen",e=>{e.stopPropagation();KD[r.title]=k;fly(e.currentTarget.closest(".row,.prow"),k==="series"?"series":"film");seenLater(r.title,k)}),rb("no",e=>{e.stopPropagation();fly(e.currentTarget.closest(".row,.prow"),"me",1);notInt(r.title,k)}))}
 function renderRecs(){
-  $("#count").textContent="";const o=$("#other"),k=rkind,data=recG[k],seenK=exclList(k).map(key),gs=gl();
-  const av=g=>((data&&data.g[g])||[]).filter(r=>!seenK.includes(key(r.title)));
+  $("#count").textContent="";const o=$("#other"),k=rkind,data=recG[k],seenK=exclList(k).map(key),gs=gl(k);
+  const used=new Set(),shown={};gs.forEach(g=>{shown[g]=((data&&data.g[g])||[]).filter(r=>!seenK.includes(key(r.title))&&!used.has(key(r.title)));shown[g].slice(0,4).forEach(r=>used.add(key(r.title)))});
+  const av=g=>shown[g]||[];
   if(L[k].length>=3&&!recBusy2){if(gs.every(g=>av(g).length>=7))recTry[k]=0;else if((recTry[k]||0)<6&&Date.now()-(recLast[k]||0)>5000){recTry[k]=(recTry[k]||0)+1;setTimeout(()=>genRecs(k),0)}}
   const seg=h("div",{class:"seg",style:"margin:0 0 14px"},["film","series"].map(x=>h("button",{class:k===x?"on":"",onclick:()=>{rkind=x;render()}},x==="film"?"Films":"Series")));
   const top=h("div",{class:"two"},btn(recBusy2?"Loading…":"Refresh picks",()=>{recTry[k]=0;genRecs(k,true)},"lg",recBusy2),btn("🎲 Surprise me",()=>surprise(k),"lg",recBusy2&&!data));
-  const boxes=gs.map(g=>{const a=av(g).slice(0,4),sk=L[k].length>=3&&(recBusy2||(recTry[k]||0)<6)?4-a.length:0;return a.length||sk?h("div",{class:"card2"},h("p",{class:"lab",style:"margin:0 0 6px"},g),...a.map(r=>recRow(r,k)),...Array.from({length:sk},()=>h("div",{class:"skel"}))):null}).filter(Boolean);
+  const boxes=gs.map(g=>{const a=av(g).slice(0,4),sk=L[k].length>=3&&(recBusy2||(recTry[k]||0)<6)?4-a.length:0;return a.length||sk?h("div",{class:"card2"},h("p",{class:"lab",style:"margin:0 0 6px"},(GLAB[k]||{})[g]||g),...a.map(r=>recRow(r,k)),...Array.from({length:sk},()=>h("div",{class:"skel"}))):null}).filter(Boolean);
   const msg=L[k].length<3?"Rank at least 3 "+(k==="film"?"films":"series seasons")+" and your picks will appear here.":recBusy2&&!boxes.length?"Finding picks for every genre…":recErr;
   o.replaceChildren(seg,top,msg?h("p",{class:"sub"},msg):"",...boxes)}
 function surprise(k){const data=recG[k];
   if(!data||recBusy2){genRecs(k).then(()=>{if(recG[k]&&!recBusy2)surprise(k)});return}
   const seenK=exclList(k).map(key),by={};
-  gl().forEach(g=>(data.g[g]||[]).filter(r=>!seenK.includes(key(r.title))).forEach(r=>(by[g]=by[g]||[]).push({...r,g})));
-  const pick=Object.keys(by).sort(()=>Math.random()-.5).slice(0,5).map(g=>{const c=by[g].filter(r=>!lastSh.has(r.title)),a=c.length?c:by[g];return a[Math.floor(Math.random()*a.length)]});
+  gl(k).forEach(g=>(data.g[g]||[]).filter(r=>!seenK.includes(key(r.title))).forEach(r=>(by[g]=by[g]||[]).push({...r,g:(GLAB[k]||{})[g]||g})));
+  const took=new Set(),pick=Object.keys(by).sort(()=>Math.random()-.5).map(g=>{const fr=by[g].filter(r=>!took.has(key(r.title))),c=fr.filter(r=>!lastSh.has(r.title)),a=c.length?c:fr;const r=a[Math.floor(Math.random()*a.length)];if(r)took.add(key(r.title));return r}).filter(Boolean).slice(0,5);
   lastSh=new Set(pick.map(r=>r.title));
   sheet(null,h("p",{class:"lab"},"Random mix"),h("h2",{},"Try one of these"),
     h("div",{class:"prows"},pick.length?pick.map(r=>h("div",{class:"prow",style:"cursor:pointer",onclick:()=>openWatchInfo(r.title)},tile(r),h("span",{class:"tt"},h("b",{},parts(r.title)[0]),h("small",{},[parts(r.title)[1],r.g].filter(Boolean).join(" · "))),rb("add",e=>{e.stopPropagation();KD[r.title]=k;fly(e.currentTarget.closest(".row,.prow"),"watch");addWatch(r.title);surprise(k)}),rb("seen",e=>{e.stopPropagation();KD[r.title]=k;fly(e.currentTarget.closest(".row,.prow"),k==="series"?"series":"film");seenLater(r.title,k);surprise(k)}),rb("no",e=>{e.stopPropagation();fly(e.currentTarget.closest(".row,.prow"),"me",1);notInt(r.title,k);surprise(k)}))):[h("p",{class:"sub"},"Nothing left to suggest. Refresh your picks for more.")]),
@@ -482,6 +539,43 @@ async function preloadAll(){for(const k of ["film","series"]){for(let i=0;i<30&&
 const hue=(v,s)=>Math.round(Math.max(0,Math.min(1,v/s))*120);
 new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;(n.matches(".sc")?[n]:[...n.querySelectorAll(".sc")]).forEach(e=>{if(!e.style.getPropertyValue("--h")){const v=parseFloat(e.textContent);if(!isNaN(v))e.style.setProperty("--h",hue(v,SCALE))}})})}).observe(document.body,{childList:true,subtree:true});
 
+// ---- first-time tips: a short tour of each page the first time you open it
+const TUT={
+  film:[{t:"Welcome to My Movie Rankings 🎬",x:"Rank every film you watch out of 100. Your list always stays in score order, so you can see exactly where each film sits."},
+    {s:".search",t:"Add a film",x:"Search any film you’ve watched, tap it and give it a score. You’ll see where it would land before you add it."},
+    {s:"#list",t:"Your ranking",x:"Tap a film to move it up or down, drop it above or below its neighbour, see where to stream it, or share it with a friend."},
+    {s:"#gbar",t:"Handy tools",x:"Filter by genre, find films you’ve watched but not ranked, hide documentaries and specials, or spread out your scores if they bunch up."},
+    {s:"#nav",t:"There’s more down here",x:"Series works the same way, season by season. Save things in Watchlist, get picks in For you, and compare with Friends. Each page shows its own quick tips."}],
+  series:[{s:".search",t:"Rank series by season",x:"Search a show, then score each season on its own. Seasons go in one ranking, so you can see your best season of anything."},
+    {s:"#list",t:"See the whole show",x:"Tap a ranked season to rank another one, or tap How it stands to see every season of that show side by side."}],
+  watch:[{s:".search",t:"Your watchlist",x:"Search films and series in one place and save them for later."},
+    {s:"#wk",t:"Sort and filter",x:"Switch between films and series, then sort by when you added them, title or year."},
+    {s:"#list",t:"Watched it?",x:"Tap anything to see info and where to stream it. Once you’ve watched it, rank it straight away or save it to rank later."}],
+  recs:[{t:"Picks for you ✨",x:"Suggestions based on what you rank highly, sorted by genre. Each pick shows up in its main genre only."},
+    {s:"#other .card2",t:"Quick buttons",x:"+ adds it to your watchlist, ✓ means you’ve seen it and will rank it later, and × hides it for good. Another pick slides in to replace it."},
+    {s:"#other .two",t:"Want something different?",x:"Refresh for a new set, or tap Surprise me for a random mix. Pick favourite genres in Me to only see those."}],
+  friends:[{s:"#other .card2",t:"Add friends",x:"Type a friend’s exact username and send a request. They accept it from their Friends page."},
+    {t:"What friends can see",x:"Tap a friend for your taste match, fun facts, your biggest clashes, and their films, series and watchlist."},
+    {t:"Share a film",x:"Tap the share icon on any film or series to send it to a friend. They’ll see it here, along with your score."}],
+  me:[{s:"#other .stats",t:"Your stats",x:"How much you’ve ranked and your average scores. Tap a gold-edged tile further down to explore genres, directors, actors and decades."},
+    {s:".gear",t:"Settings",x:"Change the theme and streaming region, keep your lists private, export your data or show these tips again."}]};
+let tutOn=false;
+function maybeTut(){if(tutOn||!UID||!loaded||peek||$("main").hidden||!TUT[tab]||(S.tut||{})[tab]||document.querySelector(".ov"))return;const k=tab;tutOn=true;
+  setTimeout(()=>{if(tab!==k||document.querySelector(".ov")||(S.tut||{})[k]){tutOn=false;return}runTut(k)},600)}
+function runTut(k){const steps=TUT[k].filter(st=>!st.s||document.querySelector(st.s));let i=0;
+  const hole=h("div",{class:"hole"}),bub=h("div",{class:"bub"}),lay=h("div",{class:"tut",role:"dialog","aria-label":"Tips"},hole,bub);
+  lay.addEventListener("touchmove",e=>e.preventDefault(),{passive:false});document.body.append(lay);
+  const done=()=>{S.tut={...(S.tut||{}),[k]:1};save();lay.animate([{opacity:1},{opacity:0}],{duration:200}).onfinish=()=>{lay.remove();tutOn=false}};
+  const show=()=>{const st=steps[i],el=st.s&&document.querySelector(st.s),last=i===steps.length-1,H=innerHeight;
+    if(el&&getComputedStyle(el).position!=="fixed"){const r0=el.getBoundingClientRect();if(r0.top<90||r0.top>H*.5)window.scrollBy(0,r0.top-110)}
+    let hb=null;if(el){const r=el.getBoundingClientRect(),p=8,t=Math.max(6,r.top-p),b=Math.min(H-6,r.bottom+p,t+H*.42);hb={l:r.left-p,t,w:r.width+p*2,h:Math.max(0,b-t)}}
+    if(hb)hole.style.cssText="left:"+hb.l+"px;top:"+hb.t+"px;width:"+hb.w+"px;height:"+hb.h+"px";else hole.style.cssText="left:50%;top:42%;width:0;height:0";
+    bub.replaceChildren(h("div",{style:"display:flex;justify-content:space-between;align-items:center"},h("small",{},"Tip "+(i+1)+" of "+steps.length),h("span",{class:"dots"},steps.map((_,j)=>h("i",{class:j===i?"on":""})))),h("b",{},st.t),h("p",{},st.x),
+      h("div",{class:"tbt"},last?h("span",{}):btn("Skip",done,"sm"),btn(last?"Got it":"Next",()=>{if(last)done();else{i++;show()}},"sm pri")));
+    const below=!hb||hb.t+hb.h/2<H*.5;bub.style.top=hb?(below?Math.min(hb.t+hb.h+14,H-240)+"px":"auto"):"calc(42% - 90px)";bub.style.bottom=hb&&!below?(H-hb.t+14)+"px":"auto";
+    bub.animate([{opacity:0,transform:"translateY("+(below?8:-8)+"px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.22,1,.36,1)"})};
+  lay.animate([{opacity:0},{opacity:1}],{duration:250});show()}
+
 // ---- toast, settings
 function toast(msg,act){const t=h("div",{class:"toast"},msg,act?h("button",{class:"tact",onclick:()=>{act.fn();t.remove()}},act.label):"");document.body.append(t);t.animate([{opacity:0},{opacity:1}],{duration:200});setTimeout(()=>{if(t.isConnected)t.animate([{opacity:1},{opacity:0}],{duration:250}).onfinish=()=>t.remove()},act?5500:2800)}
 const GEAR='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
@@ -491,8 +585,8 @@ function openSettings(){
   const tog=(label,sub,on,fn)=>h("div",{style:"display:flex;align-items:center;gap:12px;margin:16px 0 0"},h("div",{style:"flex:1"},h("b",{style:"font-size:15px"},label),h("p",{class:"sub",style:"margin:2px 0 0"},sub)),h("button",{class:"tgl"+(on?" on":""),onclick:fn,title:label},h("i",{})));
   const reg=h("select",{style:"width:100%",onchange:e=>{S.region=e.target.value;REGION=S.region||devRegion;save()}},h("option",{value:""},"Auto ("+devRegion+")"),["GB","US","CA","AU","IE","NZ","DE","FR","ES","IT","NL","SE","IN","BR","MX","ZA"].map(c=>h("option",{value:c,selected:S.region===c},c)));
   sheet(null,h("h2",{},"Settings"),h("p",{class:"sub",style:"margin:12px 0 6px"},"Theme (Auto follows your device)"),seg,h("p",{class:"sub",style:"margin:16px 0 6px"},"Streaming region"),reg,
-    tog("Friends can see my lists","Turn off to keep your films and watchlist private.",S.share,async()=>{S.share=!S.share;try{await store.merge(["profiles",UID],{share:S.share})}catch(e){}save();rs()}),h("div",{class:"two",style:"margin-top:22px"},btn("Export my data",exportData,"sm"),btn("Privacy policy",()=>window.open("privacy.html","_blank"),"sm")),btn("Delete my account",openDelete,"danger lg"),h("p",{class:"sub",style:"text-align:center;margin:14px 0 0"},"Version "+APP_VERSION))}
-const APP_VERSION="1.0.0";console.info("My Movie Rankings "+APP_VERSION);
+    tog("Friends can see my lists","Turn off to keep your films and watchlist private.",S.share,async()=>{S.share=!S.share;try{await store.merge(["profiles",UID],{share:S.share})}catch(e){}save();rs()}),h("div",{class:"two",style:"margin-top:22px"},btn("Export my data",exportData,"sm"),btn("Privacy policy",()=>window.open("privacy.html","_blank"),"sm")),btn("Show the tips again",()=>{S.tut={};save();closeOv();toast("Tips will show again on each page");setTimeout(render,400)},"lg"),btn("Delete my account",openDelete,"danger lg"),h("p",{class:"sub",style:"text-align:center;margin:14px 0 0"},"Version "+APP_VERSION))}
+const APP_VERSION="1.1.0";console.info("My Movie Rankings "+APP_VERSION);
 function exportData(){sync();const txt=JSON.stringify({exported:new Date().toISOString(),username:me.name,films:L.film,series:L.series,watchlist:W,watchedNotRanked:U,notInterested:NI,favouriteGenres:FG,settings:S},(k,v)=>k==="info"?undefined:v,2);
   try{const a=h("a",{href:URL.createObjectURL(new Blob([txt],{type:"application/json"})),download:"my-movie-rankings.json"});document.body.append(a);a.click();a.remove()}catch(e){}
   try{navigator.clipboard.writeText(txt).then(()=>toast("Your data was downloaded and copied"),()=>toast("Your data was downloaded"))}catch(e){toast("Your data was downloaded")}}
@@ -541,7 +635,10 @@ async function frAccept(n){await store.put(["users",UID,"friends",n.from],{statu
 async function frDecline(n){await store.del(["users",UID,"inbox",n.id]);await store.put(["users",n.from,"inbox","dec_"+UID],{type:"declined",from:UID,fromName:me.name,createdAt:Date.now()})}
 async function frCancel(f){await store.del(["users",UID,"friends",f.uid])}
 async function frRemove(f){await store.del(["users",UID,"friends",f.uid]);await store.put(["users",f.uid,"inbox","rm_"+UID],{type:"removed",from:UID,fromName:me.name,createdAt:Date.now()});toast("Removed @"+f.username)}
-async function frShare(f,it){await store.put(["users",f.uid,"inbox","sh_"+UID+"_"+Date.now()],{type:"share",from:UID,fromName:me.name,title:it.title,kind:it.kind,tmdb:it.tmdb||null,poster:it.poster||null,createdAt:Date.now()});toast("Sent to @"+f.username)}
+function myScore(it){sync();const kk=key(it.title);
+  if(it.kind==="series"){const ss=L.series.filter(m=>m.show&&key(m.show)===kk).sort((a,b)=>a.season-b.season);return ss.length?{seasons:ss.slice(0,40).map(m=>({s:m.season,score:m.score})),scale:SC.series}:{}}
+  const m=L.film.find(x=>key(x.title)===kk);return m?{score:m.score,rank:L.film.indexOf(m)+1,of:L.film.length,scale:SC.film}:{}}
+async function frShare(f,it){await store.put(["users",f.uid,"inbox","sh_"+UID+"_"+Date.now()],{type:"share",from:UID,fromName:me.name,title:it.title,kind:it.kind,tmdb:it.tmdb||null,poster:it.poster||null,...myScore(it),createdAt:Date.now()});toast("Sent to @"+f.username)}
 async function frData(uid){const [f,sr,m,p]=await Promise.all([store.get(["users",uid,"data","films"]),store.get(["users",uid,"data","series"]),store.get(["users",uid,"data","misc"]),store.get(["profiles",uid])]);
   if(!f&&!sr&&!m)throw "denied";return{films:clean((f||{}).list),series:clean((sr||{}).list),watch:(m||{}).watch||[],scale:+((m||{}).scale)||100,scaleS:+((m||{}).scaleS)||100,profile:p||{}}}
 
@@ -562,10 +659,10 @@ function renderFriends(){
   o.replaceChildren(
     h("div",{class:"card2"},h("p",{class:"lab",style:"margin:0 0 8px"},"Find a friend"),h("div",{style:"display:flex;gap:8px"},inp,btn("Search",find,"pri")),res),
     ...(req.length?sec("Requests",req,n=>h("div",{class:"row",style:"cursor:default"},av(n.fromName),h("span",{class:"tt"},h("b",{},"@"+n.fromName),h("small",{},"wants to be friends")),btn("Accept",()=>frAccept(n),"sm pri"),btn("Decline",()=>frDecline(n),"sm"))):[]),
-    ...(sh.length?sec("Shared with you",sh,n=>h("div",{class:"row",onclick:()=>openShared(n)},tile({title:n.title,poster:n.poster}),h("span",{class:"tt"},h("b",{},parts(n.title)[0]),h("small",{},(n.seen?"":"New · ")+"@"+n.fromName+" shared this "+(n.kind==="series"?"series":"film"))),btn("✕",e=>{e.stopPropagation();store.del(["users",UID,"inbox",n.id])},"sm"))):[]),
+    ...(sh.length?sec("Shared with you",sh,n=>h("div",{class:"row",onclick:()=>openShared(n)},tile({title:n.title,poster:n.poster}),h("span",{class:"tt"},h("b",{},parts(n.title)[0]),h("small",{},(n.seen?"":"New · ")+"@"+n.fromName+(n.score!=null?" scored it "+n.score:" shared this "+(n.kind==="series"?"series":"film")))),btn("✕",e=>{e.stopPropagation();store.del(["users",UID,"inbox",n.id])},"sm"))):[]),
     ...sec("Friends",fr,f=>h("div",{class:"row",onclick:()=>openFriend(f)},av(f.username),h("span",{class:"tt"},h("b",{},"@"+f.username),h("small",{},"Tap for stats and their lists")),h("small",{style:"color:var(--mute)"},"›")),"No friends yet. Search an exact username above."),
     ...(sent.length?sec("Sent requests",sent,f=>h("div",{class:"row",style:"cursor:default"},av(f.username),h("span",{class:"tt"},h("b",{},"@"+f.username),h("small",{},"waiting for them")),btn("Cancel",()=>frCancel(f),"sm"))):[]))}
-function openShared(n){META[n.title]={id:n.tmdb,poster:n.poster,k:n.kind};KD[n.title]=n.kind;if(!n.seen){const {id,...rest}=n;store.put(["users",UID,"inbox",n.id],{...rest,seen:true})}openWatchInfo(n.title)}
+function openShared(n){META[n.title]={id:n.tmdb,poster:n.poster,k:n.kind};KD[n.title]=n.kind;if(!n.seen){const {id,...rest}=n;store.put(["users",UID,"inbox",n.id],{...rest,seen:true})}openWatchInfo(n.title,n)}
 function openShare(it){const fr=FR.friends.filter(f=>f.status==="accepted"),kk=key(it.title),sr=it.kind==="series";
   const rows=fr.map(f=>{const b=btn("Send",async()=>{b.disabled=true;b.textContent="Sending…";try{await frShare(f,it);b.textContent="Sent ✓"}catch(e){b.disabled=false;b.textContent="Retry"}},"sm pri"),inf=h("div",{class:"pair",style:"margin-top:3px"});
     (async()=>{try{const d=friendCache[f.uid]||(friendCache[f.uid]=await frData(f.uid));
