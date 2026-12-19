@@ -1,4 +1,12 @@
-# My Movie Rankings 1.2.0: release guide
+# My Movie Rankings 1.3.0: release guide
+
+## What's new in 1.3.0
+- Smoother popups: they glide in, and switching from one popup to another swaps the card without the background flashing.
+- The close and share buttons stay at the top of long popups while you scroll.
+- The highlight in the menu bar slides between tabs. Tapping the tab you're on scrolls back to the top, and each tab remembers where you were scrolled.
+- Posters fade in as they load. Notifications slide in, and only one shows at a time.
+- Rows and buttons respond when pressed, double-tap zoom on buttons is off, and theme changes fade.
+- Settings shows the right version number.
 
 ## What's new in 1.2.0
 - Friends' lists: + button adds to your watchlist without closing the list; tapping a title lets you rank it, then takes you back.
@@ -50,7 +58,7 @@ Your account and rankings are stored in Firebase, so nothing is lost when you re
 
 ## Releasing future updates
 1. Upload the new `index.html` to GitHub as above.
-2. In `sw.js`, change `mr-1.2.0` to the next number (for example `mr-1.2.1`) and upload that too. This makes phones pick up the new version straight away.
+2. In `sw.js`, change `mr-1.3.0` to the next number (for example `mr-1.3.1`) and upload that too. This makes phones pick up the new version straight away.
 
 ---
 
