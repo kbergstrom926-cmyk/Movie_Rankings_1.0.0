@@ -1,4 +1,12 @@
-# My Movie Rankings 1.1.0: release guide
+# My Movie Rankings 1.2.0: release guide
+
+## What's new in 1.2.0
+- Friends' lists: + button adds to your watchlist without closing the list; tapping a title lets you rank it, then takes you back.
+- Ranking popup: tap the film above or below to adjust that one.
+- Buttons grey out when a title is already in Watched, rank later.
+- Spread scores gives every title its own score, splitting ties in ranking order, and clears the suggestion afterwards.
+- Series posters fall back to the show poster if a season poster fails, and missing posters are fetched again.
+- The app icon is built into the page, so the loading screen never shows a broken image.
 
 ## What's new in 1.1.0
 - Film and series posters in the popups you open from search and the watchlist.
@@ -42,7 +50,7 @@ Your account and rankings are stored in Firebase, so nothing is lost when you re
 
 ## Releasing future updates
 1. Upload the new `index.html` to GitHub as above.
-2. In `sw.js`, change `mr-1.1.0` to the next number (for example `mr-1.1.1`) and upload that too. This makes phones pick up the new version straight away.
+2. In `sw.js`, change `mr-1.2.0` to the next number (for example `mr-1.2.1`) and upload that too. This makes phones pick up the new version straight away.
 
 ---
 
