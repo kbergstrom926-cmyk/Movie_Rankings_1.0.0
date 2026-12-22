@@ -1,4 +1,13 @@
-# My Movie Rankings 1.3.0: release guide
+# My Movie Rankings 1.4.0: release guide
+
+## What's new in 1.4.0
+- Ranking: tap where a title belongs in your list instead of typing a score. Scores come from the order, are spread evenly, and are never repeated.
+- The scale is out of 100 up to 100 titles, 1,000 up to 1,000 titles, then 10,000.
+- Speed run: swipe through popular films or series and mark them watched, not seen, or watchlist. "Rank them one after another" then places the films.
+- For you: better picks based on your favourites and least favourites, a Refresh that changes every pick, and boxes that always refill.
+- Search actors and directors, with a bio and everything they have been in. Cast photos in film info are tappable.
+- Smoother switching between titles in the ranking popup.
+- Old scores are kept in each title's data (field "o") from the first launch of this version.
 
 ## What's new in 1.3.0
 - Smoother popups: they glide in, and switching from one popup to another swaps the card without the background flashing.
@@ -58,7 +67,7 @@ Your account and rankings are stored in Firebase, so nothing is lost when you re
 
 ## Releasing future updates
 1. Upload the new `index.html` to GitHub as above.
-2. In `sw.js`, change `mr-1.3.0` to the next number (for example `mr-1.3.1`) and upload that too. This makes phones pick up the new version straight away.
+2. In `sw.js`, change `mr-1.4.0` to the next number (for example `mr-1.4.1`) and upload that too. This makes phones pick up the new version straight away.
 
 ---
 
