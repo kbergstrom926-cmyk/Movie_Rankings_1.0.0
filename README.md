@@ -1,4 +1,19 @@
-# My Movie Rankings 1.4.0: release guide
+# My Movie Rankings 1.6.0: release guide
+
+**Paste the new `firestore.rules` into Firebase for this version.** Games, online dots and challenges won't work without it.
+
+## What's new in 1.6.0
+- Games page inside Friends: a daily mystery film with a leaderboard, streaks and totals, plus two live games (Name their films, Film chain battle).
+- Live games show posters and actor photos, and a wrong answer costs 3 seconds.
+- Green and grey online dots, with a switch in Settings to hide yours.
+- Profile pictures (tap your picture in Me). Stored as a small image in your Firestore profile, so no paid Firebase plan is needed.
+- Three game badges.
+
+## What's new in 1.5.0
+- 30 badges in Me, most with bronze, silver and gold levels. Earned badges are kept. Friends can see each other's.
+- Films and Series are now one List tab with a slider to switch.
+- The ranking popup never changes size. Long titles stay on one line and scroll across.
+- Percentages use the right colours when your scale is above 100.
 
 ## What's new in 1.4.0
 - Ranking: tap where a title belongs in your list instead of typing a score. Scores come from the order, are spread evenly, and are never repeated.
@@ -67,7 +82,7 @@ Your account and rankings are stored in Firebase, so nothing is lost when you re
 
 ## Releasing future updates
 1. Upload the new `index.html` to GitHub as above.
-2. In `sw.js`, change `mr-1.4.0` to the next number (for example `mr-1.4.1`) and upload that too. This makes phones pick up the new version straight away.
+2. In `sw.js`, change `mr-1.6.0` to the next number (for example `mr-1.6.1`) and upload that too. This makes phones pick up the new version straight away.
 
 ---
 
@@ -98,6 +113,9 @@ The app is a web app, so it goes on Google Play wrapped in a "Trusted Web Activi
 ### Things to know
 - **TMDB:** its free API is for non-commercial use. Keep the app free with no ads, and keep the TMDB credit line. If you ever want to charge or show ads, you'll need TMDB's commercial terms first.
 - **Apple App Store:** much harder for a web app. It needs a Mac, a $99/year developer account and a native wrapper, and Apple often rejects apps that are mainly a website. The Add to Home Screen version works well on iPhone in the meantime.
+
+### Before publishing: profile pictures
+Profile pictures are content made by users, so Google Play expects a way to report and block people. The app doesn't have that yet; add it before you submit. Also declare photos (optional profile picture) in the Data safety form.
 
 ## Privacy notes
 - Friends can only see your lists if you're friends AND "Friends can see my lists" is on in Settings.

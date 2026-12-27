@@ -28,13 +28,28 @@ service cloud.firestore {
         allow read, update, delete: if signedIn() && request.auth.uid == uid;
         allow create: if signedIn()
           && request.resource.data.from == request.auth.uid
-          && request.resource.data.type in ['request', 'accepted', 'declined', 'removed', 'share'];
+          && request.resource.data.type in ['request', 'accepted', 'declined', 'removed', 'share', 'game'];
       }
     }
 
     match /profiles/{uid} {
       allow read: if signedIn();
       allow write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // online dot and mystery film scores: you, and friends you have accepted
+    match /play/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isFriendOf(uid));
+      allow write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // live games: only the two players, and you can only challenge someone who has accepted you
+    match /matches/{id} {
+      allow read: if signedIn() && (resource == null || request.auth.uid in [resource.data.a, resource.data.b]);
+      allow create: if signedIn() && request.resource.data.a == request.auth.uid && isFriendOf(request.resource.data.b);
+      allow update: if signedIn() && request.auth.uid in [resource.data.a, resource.data.b]
+        && request.resource.data.a == resource.data.a && request.resource.data.b == resource.data.b;
+      allow delete: if signedIn() && request.auth.uid in [resource.data.a, resource.data.b];
     }
 
     // exact username lookup for friend search
