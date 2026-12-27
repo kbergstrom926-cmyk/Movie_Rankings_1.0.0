@@ -1,4 +1,4 @@
-# My Movie Rankings 2.3.0: release guide
+# My Movie Rankings 2.3.0: release guide 
 
 No Firebase changes are needed for this version if the 1.6 rules are already published.
 
