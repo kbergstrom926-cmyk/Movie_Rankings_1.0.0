@@ -1,6 +1,11 @@
-# My Movie Rankings 2.3.0: release guide 
+# My Movie Rankings 2.3.1: release guide
 
 No Firebase changes are needed for this version if the 1.6 rules are already published.
+
+## What's new in 2.3.1
+- Frame by frame picks six scenes that look different from each other, and the first three start out of focus.
+- Whoever opens it first settles the scenes, so friends all get the same ones.
+- The film for 27 December changed, and anyone who had played it gets a fresh go.
 
 ## What's new in 2.3.0
 - Frame by frame shows the whole still, spots poster artwork and keeps it out of the early rounds.
