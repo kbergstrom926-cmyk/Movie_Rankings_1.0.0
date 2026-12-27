@@ -1,6 +1,16 @@
-# My Movie Rankings 2.2.0: release guide
+# My Movie Rankings 2.3.0: release guide
 
 No Firebase changes are needed for this version if the 1.6 rules are already published.
+
+## What's new in 2.3.0
+- Frame by frame shows the whole still, spots poster artwork and keeps it out of the early rounds.
+- Suggestions always fit above the keyboard in the daily games.
+- Streaks are safe when you haven't ranked the film. Streak savers are earned by winning three live games.
+- Awards Night is full screen with fixed nominees, chosen using themes, budget and public votes.
+- Casting Call is full screen with a budget, settings, box office results and an illustrated poster.
+- Swipe across the sliders, a new opening animation, sharper top three posters and steadier redraws.
+- Popups no longer freeze the page by moving it, which caused the bar at the bottom on iPhone.
+- Live games take turns over who starts.
 
 ## What's new in 2.2.0
 - An event every 50 films: Awards Night at 50, 150, 250 and so on, Casting Call at 100, 200, 300 and so on.
