@@ -1,6 +1,27 @@
-# My Movie Rankings 1.6.0: release guide
+# My Movie Rankings 2.2.0: release guide
 
-**Paste the new `firestore.rules` into Firebase for this version.** Games, online dots and challenges won't work without it.
+No Firebase changes are needed for this version if the 1.6 rules are already published.
+
+## What's new in 2.2.0
+- An event every 50 films: Awards Night at 50, 150, 250 and so on, Casting Call at 100, 200, 300 and so on.
+- Casting Call: pick a director, lead, co-star and villain from your own films, choose a style and title, and get a poster to save, share or send to a friend.
+- Your latest dream film shows on your page for friends who can see your lists.
+
+## What's new in 2.1.0
+- Filters and sorting slide out from one button on List and Watchlist. Speed runs moved to the + button.
+- Scores stay out of 100, with one decimal place when needed, until 1,000 titles are ranked.
+- Live games: line up your next film while you wait and it plays itself. If it was just guessed, no time is lost.
+- Games record against each friend, emblems on the leaderboard, and no more fun facts.
+- 18 secrets, each with its own animation.
+- Full tour for new accounts, short tour for people who already use the app.
+
+## What's new in 2.0.0
+- Live games keep the timer on screen when the keyboard is open, and the page behind a popup no longer moves.
+- New menu: List, Watchlist (with For you), a + button, Games (with Friends) and Me.
+- Frame by frame: a second daily game using stills from a film, with its own streak and leaderboard.
+- Drawn badges with a platinum level, ranks, section emblems and name colours.
+- New look, a top 3 podium and some hidden extras.
+- Awards Night is in the code but switched off (`const AWARDS=false`).
 
 ## What's new in 1.6.0
 - Games page inside Friends: a daily mystery film with a leaderboard, streaks and totals, plus two live games (Name their films, Film chain battle).
@@ -82,7 +103,7 @@ Your account and rankings are stored in Firebase, so nothing is lost when you re
 
 ## Releasing future updates
 1. Upload the new `index.html` to GitHub as above.
-2. In `sw.js`, change `mr-1.6.0` to the next number (for example `mr-1.6.1`) and upload that too. This makes phones pick up the new version straight away.
+2. In `sw.js`, change `mr-1.6.1` to the next number (for example `mr-1.6.2`) and upload that too. This makes phones pick up the new version straight away.
 
 ---
 
