@@ -1,6 +1,63 @@
-# My Movie Rankings 2.3.2: release guide
+# My Movie Rankings 2.9.1: release guide
 
 No Firebase changes are needed for this version if the 1.6 rules are already published.
+
+## What's new in 2.9.1
+- A second golden ticket is announced and sits underneath as a gold card. Its film stays sealed until the one on top is ranked.
+- If you've already ranked a pick by the time you reach it, the card says so, and the friend is told your score straight away.
+
+## What's new in 2.9.0
+- Play live games for tickets if you want to: 1, 3, 5, 10 or 25 each, in 1 v 1 and 2 v 2. If anyone hasn't got enough, it's just for fun.
+- 2 v 2: teammates share their lined-up films. If you run out of time, your teammate's is played for you. If either of you runs out with nothing lined up, the team loses.
+- Hot takes show who gave what, have a Back button and a clear way to start one.
+- Short guides the first time you open hot takes, 2 v 2 and playing for tickets, and from "How it works" after that.
+- Daily game streak bonuses: 3 tickets at 5 days, 5 at 10, 10 at 20, 15 at 30, 25 at 50, 35 at 75, 50 at 100 and every 50 after. Each game has its own streak.
+- One golden ticket per friend at a time, oldest on top.
+- Film night genres sit on one line. Ticket office and invites are only on Me.
+
+## What's new in 2.8.0
+- Hot takes: put the film you and a friend disagree on most to a vote. Friends of both can vote for three days. The winner gets 3 tickets.
+- 2 v 2 live games: pick a teammate and two opponents. Teammates can suggest films. Whoever sends the challenge has to be friends with the other three.
+- Watched with: tag friends after ranking and they're asked to rank it too, with a "That wasn't me" option.
+- Reviews: optional, up to 400 characters, shown with your score to friends.
+- Film night has genres.
+- Golden tickets sit on top of the pile and lock the rest until ranked.
+- Six new still frames replace the old ones. Frames already bought carry over by price.
+- Secrets give 1 ticket each, including ones already found, and 100 for the full set.
+- New notices with a button to see what a friend sent. Smoother changes between popups.
+
+## What's new in 2.7.0
+- Tickets: earned by ranking (3 a day), daily games (1 each), live wins (5 a day), picks a friend scores 70 or more (3) and the weekly challenge (5, 5 more for the star, 5 for finishing first). Everyone starts with 10.
+- Ticket office under Me and Games: six frames for the top three, golden tickets and one more guess in a daily game.
+- Golden tickets pin a pick to the top of a friend's Games page until it's ranked, for up to 30 days.
+- New accounts on a phone are shown how to add the app to the home screen, with steps for their browser. Browsers inside other apps ask them to open Safari or Chrome.
+- Nothing can be pressed while a secret plays. The pile of friends' picks moves smoothly.
+
+## What's new in 2.6.0
+- 42 more film secrets, 66 in total. No hints, and no Secrets button on Me: the collection is hidden in the app.
+- Finding a secret rolls a golden egg across the top with how many are left. Finding all of them unlocks the Developer emblem and name colour.
+- Games page: today's games are at the top and move to the bottom once they're finished.
+- Picks from friends stack in one swipeable pile.
+- New live challenge popup with a countdown.
+- Slower, smoother page and slider changes.
+
+## What's new in 2.5.0
+- This or that: rank by choosing between two films. New accounts start with it. Existing accounts are offered it once and can switch in Settings.
+- Every ranking ends with a ticket showing the score, place, date and how friends rated it. Tickets are kept under Me > Ticket stubs, take a memory, and can be shared as a picture.
+- Friend's pick: choose one film for a friend. They only see your score after they rank it, and you hear what they gave it. New Matchmaker badge.
+- Film night: "What shall we watch?" on the Watchlist finds something nobody in the room has ranked, or an old favourite you share.
+- Invite links under Me and Friends. The simple version has bigger text and leaves out games and badges. It can be switched on or off in Settings.
+- New accounts start by tapping posters of films they've seen, then get a top five countdown.
+- Six new secrets. Badge popups wait until you've finished ranking.
+
+## What's new in 2.4.0
+- Weekly challenge: a different actor every Monday. Rank two of their films that aren't on your list yet, or three for the star. One film a day counts.
+- After ranking a film, see how your friends rated it. It also shows whenever you open that film from your list.
+- Secrets are split into app secrets and movie secrets, each with an emblem. Opening an already ranked film sets its secret off.
+- Marathon and Need for speed badges replaced by The regular and Open mind.
+
+## What's new in 2.3.3
+- Forgot your password? on the log in screen emails a reset link, by email or username. The email comes from Firebase and its wording can be changed under Authentication > Templates.
 
 ## What's new in 2.3.2
 - Frame by frame stills are clear from the first one again, with no blur.
