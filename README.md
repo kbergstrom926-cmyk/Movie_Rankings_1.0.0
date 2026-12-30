@@ -1,6 +1,74 @@
-# My Movie Rankings 2.9.1: release guide
+# My Movie Rankings 3.7.0: release guide
 
 No Firebase changes are needed for this version if the 1.6 rules are already published.
+
+## What's new in 3.7.0
+- The weekly challenge has a button for every film that actor's been in.
+- Coming back to the app within half an hour keeps your place instead of reloading.
+- The app opens within a few seconds on a weak signal, using the copy saved on the phone.
+- The "Bring the house down" secret can be found again.
+- Code for the characters and the picture house has been taken out of the upload, so the file is smaller. What people bought is still saved to their accounts.
+
+## What's new in 3.6.0
+- The banner on your list is small again. Each of your top three has a little object from the film on its poster.
+- The trophy room is now six monthly cups that you win from your friends.
+- The picture house is parked. Everything people bought for it is kept.
+
+## What's new in 3.5.0
+- The banner on your list shows a scene from each of your top three films.
+- Awards have their own room in the picture house, and winners can be changed.
+- The weekly challenge and your four Me stats now sit in the banner.
+- Premieres have a live countdown.
+- Small i buttons explain how things work.
+
+## What's new in 3.4.0
+- The characters have been taken out of the whole app. Photos are used instead.
+- Tickets spent on characters are given back automatically.
+
+## What's new in 3.3.0
+- Frame by frame is harder. It opens on scenery, then smaller parts, with the lead last.
+- Mystery film has new clues for all 402 films, vague at first, with no character names.
+
+## What's new in 3.2.1
+- What's new brings you back after each thing you try and ticks it off. It's also in Settings.
+- Your year in film is switched off for 2026 and starts in December 2027.
+
+## What's new in 3.2.0
+- Guess the score: before a premiere's envelopes are opened, guess what everyone else will give it. Also when you send a friend a pick. Close guesses win tickets.
+- Trophy room: a second room in the picture house with twelve trophies, bronze to platinum. Friends can see it, and one trophy can have pride of place. Trophies already earned when you update appear without tickets; new ones pay 2, 3, 5 or 10.
+- Guest book: friends who visit can leave a stamp, once a day.
+- Box office takings: one to three tickets a day from your picture house, more as you furnish it.
+- Characters have more to say, the usher reacts to what's going on, and you can throw popcorn at people in the premiere seats.
+- First run: secrets no longer go off while a new person sorts their first films. Shorter, up to date tips. One card at a time on the list page, and a What's new page for people who already use the app.
+- Privacy page brought up to date. It no longer has a placeholder email address. If you plan to put the app on Google Play, add a contact address there.
+
+## What's new in 3.1.0
+- Your character: a cartoon you, made from skin, hair, eyes, mouth, beard, glasses, hats, clothes and extras. It can be your picture, and it turns up in picture houses, battles, premieres and your year in film. Most parts are free, some cost tickets.
+- Premiere night: host a film at a set time for up to seven friends. Everyone seals a score and the envelopes are opened together. Guests don't need to be friends with each other. There's a button to add it to a calendar; the app itself can't send a reminder while it's closed.
+- Presents: buy a friend something for their picture house. If they already have it, they get the tickets instead.
+- Sounds, off until turned on. Made on the phone, so there are no files to download.
+- Fixed a style clash from 3.0.0 that could upset the 2v2 screen and hot takes.
+
+## What's new in 3.0.0
+- Your picture house: a foyer to furnish with tickets, with walls, floors, machines, lights and signs (22 pieces to buy). Your cast walks about in it, everything does something when tapped, and friends can visit from your profile.
+- New number one: the curtains close on the old one and open on the new.
+- Your year in film: a story you can share, open from 20 December to 31 January.
+- Bring films from Letterboxd (the zip) or IMDb (the csv) in Settings. It only adds films, and can be undone straight after.
+- Casts appear at the end of battles, and in friends' picture houses. Tomatoes for last place. Snow and scarves in December and January, other touches for New Year, Valentine's and Halloween.
+- Four more secrets, 70 in all.
+- A friend's look is now fetched fresh each time you open their profile.
+
+## What's new in 2.10.2
+- Movie Magic is only for people with 20 movie secrets, including anyone who unlocked it earlier. Secrets already found still count.
+- Emblems no longer show the date you got them.
+
+## What's new in 2.10.1
+- Tap any emblem to see how to get it, the badges you still need and how close you are. Emblems you own say how you got them.
+- Movie Magic now takes 20 movie secrets instead of 4.
+
+## What's new in 2.10.0
+- Casts: 13 sets of three original characters, one for each type of film. Hire a set in the ticket office for 30 tickets and they sit on your top three, move gently and put on a show after you rank something. Friends see them on your profile.
+- Rematch keeps the same ticket stake and turn length, whoever presses it.
 
 ## What's new in 2.9.1
 - A second golden ticket is announced and sits underneath as a gold card. Its film stays sealed until the one on top is ranked.
