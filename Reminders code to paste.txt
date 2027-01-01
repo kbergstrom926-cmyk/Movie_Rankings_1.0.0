@@ -1,0 +1,124 @@
+// My Movie Rankings: reminders
+// 8pm every day if a daily challenge isn't finished, and 10am on Sundays if fewer than
+// 2 of the weekly actor's films have been watched. Times are each person's own local time.
+const NEED = 2, DAILY = "20:00", WEEKLY = "10:00", BATCH = 8; // 8 phones a minute, which keeps it inside the free plan
+const enc = new TextEncoder();
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const un64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+const join = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+const EC = { name: "ECDSA", namedCurve: "P-256" }, DH = { name: "ECDH", namedCurve: "P-256" };
+const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "content-type" };
+const json = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: { ...cors, "content-type": "application/json", "cache-control": "no-store" } });
+
+// the signing keys are made once, the first time this runs, and kept in storage
+async function keys(env, origin) {
+  let k = await env.KV.get("keys", "json");
+  if (!k && origin) {
+    const p = await crypto.subtle.generateKey(EC, true, ["sign", "verify"]);
+    k = { pub: b64(await crypto.subtle.exportKey("raw", p.publicKey)), jwk: await crypto.subtle.exportKey("jwk", p.privateKey), site: origin };
+    await env.KV.put("keys", JSON.stringify(k));
+  }
+  return k;
+}
+async function pass(k, aud) {
+  const head = b64(enc.encode('{"typ":"JWT","alg":"ES256"}')), body = b64(enc.encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 43200, sub: k.site })));
+  const key = await crypto.subtle.importKey("jwk", k.jwk, EC, false, ["sign"]);
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, enc.encode(head + "." + body));
+  return "vapid t=" + head + "." + body + "." + b64(sig) + ", k=" + k.pub;
+}
+const hmac = async (key, data) => new Uint8Array(await crypto.subtle.sign("HMAC", await crypto.subtle.importKey("raw", key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]), data));
+// messages are locked so only that phone can read them (RFC 8291)
+async function lock(text, p256dh, auth, me) {
+  const them = un64(p256dh), mine = new Uint8Array(await crypto.subtle.exportKey("raw", me.publicKey));
+  const shared = new Uint8Array(await crypto.subtle.deriveBits({ name: "ECDH", public: await crypto.subtle.importKey("raw", them, DH, false, []) }, me.privateKey, 256));
+  const ikm = await hmac(await hmac(un64(auth), shared), join(enc.encode("WebPush: info\0"), them, mine, new Uint8Array([1])));
+  const salt = crypto.getRandomValues(new Uint8Array(16)), prk = await hmac(salt, ikm);
+  const cek = (await hmac(prk, join(enc.encode("Content-Encoding: aes128gcm\0"), new Uint8Array([1])))).slice(0, 16);
+  const nonce = (await hmac(prk, join(enc.encode("Content-Encoding: nonce\0"), new Uint8Array([1])))).slice(0, 12);
+  const box = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce }, await crypto.subtle.importKey("raw", cek, "AES-GCM", false, ["encrypt"]), join(enc.encode(text), new Uint8Array([2]))));
+  return join(salt, new Uint8Array([0, 0, 16, 0, 65]), mine, box);
+}
+async function send(k, name, m, msg, ttl, passes, env) {
+  const aud = new URL(m.e).origin, me = await (passes.me = passes.me || crypto.subtle.generateKey(DH, true, ["deriveBits"]));
+  const r = await fetch(m.e, { method: "POST", headers: { Authorization: await (passes[aud] = passes[aud] || pass(k, aud)), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: String(ttl), Urgency: "normal", Topic: msg.tag }, body: await lock(JSON.stringify(msg), m.p, m.a, me) });
+  if (r.status === 404 || r.status === 410) await env.KV.delete(name); // turned off on that phone
+  else if (!r.ok) console.log("not sent", r.status, aud, await r.text());
+  return r.status;
+}
+
+// what time and day it is for that person
+const fmts = {};
+function local(t, tz) {
+  let f = fmts[tz];
+  if (!f) { const o = { hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", weekday: "short" }; try { f = new Intl.DateTimeFormat("en-GB", { ...o, timeZone: tz }); } catch (e) { f = new Intl.DateTimeFormat("en-GB", { ...o, timeZone: "Europe/London" }); } fmts[tz] = f; }
+  const p = Object.fromEntries(f.formatToParts(t).map(x => [x.type, x.value]));
+  return { day: p.year + "-" + p.month + "-" + p.day, time: p.hour + ":" + p.minute, sunday: p.weekday === "Sun" };
+}
+function due(m, t) {
+  const n = local(t, m.z), s = m.s || {}, out = [];
+  if (n.time === DAILY && m.d) {
+    const done = s.d === n.day ? s.x | 0 : 0;
+    if ((done & 3) !== 3) out.push({ tag: "daily", go: "games", title: done ? "One puzzle left today" : "Today’s puzzles are waiting", body: done === 1 ? "Frame by frame is still to play. New one at midnight." : done === 2 ? "Mystery film is still to play. New one at midnight." : "Mystery film and Frame by frame. New ones at midnight.", ttl: 14400 });
+  }
+  if (n.time === WEEKLY && n.sunday && m.w) {
+    const mon = new Date(Date.parse(n.day + "T12:00:00Z") - 6 * 864e5).toISOString().slice(0, 10), c = s.w === mon ? s.c | 0 : 0;
+    if (c < NEED) { const who = ((s.a || [])[Math.round((Date.parse(mon) - Date.parse(s.w)) / 6048e5)]) || ""; out.push({ tag: "week", go: "week", title: who ? "Last day of " + who + " week" : "Last day of this week’s actor", body: c ? "One more film by midnight and you’ve done it." : "Watch " + NEED + " of their films by midnight to do it.", ttl: 43200 }); }
+  }
+  return out;
+}
+async function everyone(env, prefix) {
+  const all = []; let cursor;
+  do { const r = await env.KV.list({ prefix, cursor }); all.push(...r.keys); cursor = r.list_complete ? null : r.cursor; } while (cursor);
+  return all.filter(x => x.metadata && x.metadata.e);
+}
+const HOSTS = /(^|\.)(push\.apple\.com|fcm\.googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/;
+const okId = s => typeof s === "string" && /^[a-z0-9]{16,40}$/.test(s), str = (s, n) => typeof s === "string" ? s.slice(0, n) : "";
+const state = s => ({ d: str(s && s.d, 10), x: (s && s.x) & 3, w: str(s && s.w, 10), c: Math.min(9, (s && s.c) | 0), a: (Array.isArray(s && s.a) ? s.a : []).slice(0, 4).map(x => str(x, 30)) });
+const idOf = async e => b64(await crypto.subtle.digest("SHA-256", enc.encode(e))).slice(0, 16);
+async function keep(env, name, m) {
+  if (enc.encode(JSON.stringify(m)).length > 1000) m = { ...m, s: { ...m.s, a: [] } };
+  await env.KV.put(name, "1", { metadata: m, expirationTtl: 120 * 86400 }); // forgets phones that haven't opened the app for 4 months
+}
+
+export default {
+  async fetch(req, env) {
+    const u = new URL(req.url), path = u.pathname;
+    if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+    try {
+      if (path === "/" && req.method === "GET") {
+        const row = (ok, a, b) => '<p style="margin:14px 0"><b>' + (ok ? "✅ " : "⬜ ") + a + "</b><br><span style=\"color:#666\">" + b + "</span></p>";
+        let n = 0, last = null; if (env.KV) { await keys(env, u.origin); n = (await everyone(env, "s/")).length; last = await env.KV.get("last"); }
+        const fresh = last && Date.now() - last < 432e4;
+        return new Response('<!doctype html><meta name="viewport" content="width=device-width"><title>Reminders</title><body style="font:17px/1.45 system-ui;max-width:480px;margin:40px auto;padding:0 20px"><h1 style="font-size:24px">Movie Rankings reminders</h1>'
+          + row(true, "Code", "Running.") + row(env.KV, "Storage", env.KV ? "Connected." : "Not connected yet. Add the KV binding and call it KV.") + row(fresh, "Timer", fresh ? "Last ran " + Math.round((Date.now() - last) / 6e4) + " minutes ago." : "Not seen yet. Add the cron trigger 0-7,30-37 * * * *. It can take up to 45 minutes to show here.")
+          + "<p style=\"color:#666\">Phones signed up: " + n + "</p>", { headers: { "content-type": "text/html;charset=utf-8", "cache-control": "no-store" } });
+      }
+      if (!env.KV) return json({ error: "no storage" }, 503);
+      if (path === "/key") return json({ key: (await keys(env, u.origin)).pub });
+      if (req.method !== "POST") return json({ error: "not found" }, 404);
+      const t = await req.text(); if (t.length > 4096) return json({ error: "too big" }, 413);
+      const b = JSON.parse(t); if (!okId(b.n)) return json({ error: "bad id" }, 400);
+      if (path === "/st") { const a = await everyone(env, "s/" + b.n + "/"); for (const x of a.slice(0, 8)) await keep(env, x.name, { ...x.metadata, s: state(b.st) }); return json({ ok: a.length }); }
+      const e = str(b.e, 700), eu = new URL(e); if (eu.protocol !== "https:" || !HOSTS.test(eu.hostname)) return json({ error: "bad address" }, 400);
+      const name = "s/" + b.n + "/" + await idOf(e);
+      if (path === "/off") { await env.KV.delete(name); return json({ ok: 1 }); }
+      if (path === "/on") {
+        const m = { e, p: str(b.p, 100), a: str(b.a, 40), z: str(b.z, 40), d: b.d ? 1 : 0, w: b.w ? 1 : 0, s: state(b.st) };
+        if (un64(m.p).length !== 65 || un64(m.a).length !== 16) return json({ error: "bad keys" }, 400);
+        if (enc.encode(JSON.stringify({ ...m, s: { ...m.s, a: [] } })).length > 1000) return json({ error: "too big" }, 413);
+        await keep(env, name, m);
+        const hi = b.hi ? await send(await keys(env, u.origin), name, m, { tag: "hello", go: "games", title: "Reminders are on", body: "This is what they’ll look like." }, 600, {}, env) : 0;
+        return json({ ok: 1, hi });
+      }
+      return json({ error: "not found" }, 404);
+    } catch (err) { console.log(err && err.stack); return json({ error: "failed" }, 400); }
+  },
+  async scheduled(ev, env) {
+    const now = ev.scheduledTime, t = Math.floor(now / 18e5) * 18e5, turn = Math.floor((now - t) / 6e4);
+    if (!turn) await env.KV.put("last", String(Date.now()));
+    const k = await keys(env); if (!k) return;
+    const mine = (await everyone(env, "s/")).slice(turn * BATCH, (turn + 1) * BATCH), passes = {};
+    const jobs = mine.flatMap(x => due(x.metadata, t).map(({ ttl, ...m }) => [x.name, x.metadata, m, ttl]));
+    await Promise.all(jobs.map(j => send(k, j[0], j[1], j[2], j[3], passes, env).catch(e => console.log("not sent", e && e.message))));
+  }
+};

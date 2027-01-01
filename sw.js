@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever you upload a new index.html.
-const VERSION = "mr-3.7.0", LIBS = "mr-libs";
+const VERSION = "mr-4.4.1", LIBS = "mr-libs";
 const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/apple-touch-icon-precomposed.png", "/privacy.html"];
 
 self.addEventListener("install", e => {
@@ -20,6 +20,7 @@ self.addEventListener("fetch", e => {
     e.respondWith(caches.open(LIBS).then(c => c.match(req.url).then(hit => hit || fetch(req).then(r => { if (r.ok && r.type === "cors") c.put(req.url, r.clone()); return r; }))));
     return;
   }
+  if (url.pathname === "/reminders.txt") return; // always read fresh
   if (url.origin !== location.origin) return; // film info and your account always go to the network
   if (req.mode === "navigate") {
     // pages: newest version first, but on a weak signal use the saved copy instead of a blank screen
@@ -32,4 +33,14 @@ self.addEventListener("fetch", e => {
     if (r.ok) { const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); }
     return r;
   })));
+});
+
+// reminders: show the message, and open the right page when it's tapped
+self.addEventListener("push", e => {
+  let m = {}; try { m = e.data.json(); } catch (x) {}
+  e.waitUntil(self.registration.showNotification(m.title || "My Movie Rankings", { body: m.body || "", icon: "/icon-192.png", tag: m.tag || "note", data: { go: m.go || "" } }));
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close(); const go = (e.notification.data || {}).go || "";
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(a => { if (!a.length) return self.clients.openWindow("/?go=" + go); a[0].postMessage({ go }); return a[0].focus(); }));
 });

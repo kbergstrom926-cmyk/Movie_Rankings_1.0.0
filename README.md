@@ -1,6 +1,65 @@
-# My Movie Rankings 3.7.0: release guide
+# My Movie Rankings 4.4.1: release guide
 
 No Firebase changes are needed for this version if the 1.6 rules are already published.
+
+## What's new in 4.4.1
+- Sign out is now in Settings
+
+## What's new in 4.4.0
+- Films you haven't seen: invite friends to a premiere. Films you've ranked: pick them for a friend, and they show up under From your friends
+- Monthly cups: a film ranked just before closing the app now counts. The count goes by the day each film was ranked, and January starts from 30 December for everyone
+- The level badge is smaller and sits in the card at the top of Me. Tap it to see it big
+- The What's new card covers everything since 3.7
+
+## What's new in 4.3.0
+- Invite friends to watch any film, from the film itself
+- Your level badge is big on the Me page. Drag it to spin it. Your username is on the back. Tap a friend's badge to spin theirs
+- Pop-ups wait their turn, so each one plays to the end
+- Tickets show as a small +1 in the corner. XP fills a bar along the top. Going up a level gets its own display
+- Fairer XP: film 25, season or series 50, daily puzzle 10 each, live win 5, weekly challenge 40. Limits: 10 films and 3 live wins a day. Extra films count the next day
+- Everyone's level is worked out again once, from what they've already done
+
+## What's new in 4.2.0
+
+- The level badge no longer uses genres. It has one design that develops with the level: a star that grows, new colours, studs, leaves, wings and a crown.
+- XP now follows the time things take, at roughly one a minute: film 100, season or whole series 300, weekly challenge 50, daily puzzle or live win 3. Badges give 100, 250, 600 and 1,500, and games and friends badges a quarter of that.
+- Premiere invitations now arrive as a sealed VIP envelope that opens into an invitation card.
+- Levels are further apart to match, and everyone's level is worked out again once when they update.
+
+## What's new in 4.1.0
+
+- The level badge is now 3D and made from the genres each person ranks, each with its own share of the face. It adds to itself as the level goes up, and changes completely at levels 5, 10, 15, 20, 30, 40, 50, 75 and 100.
+- Every rare emblem someone has earned shows beside their level (up to three in lists, all of them on their profile). They can choose which comes first, or hide them.
+- XP can't be farmed. Live wins count 5 times a day, rankings pay for 30 a day with the rest carried over, and removing and re-adding a film pays nothing.
+
+## What's new in 4.0.0
+
+- Levels. Ranking (+5), daily puzzles and live wins (+5), the weekly challenge (+25) and every badge step (bronze 25, silver 75, gold 200, platinum 500) give XP. There is no top level.
+- The level sits next to your name, and its badge changes design at levels 5, 10, 15, 20, 30, 40, 50, 75 and 100.
+- Rare emblems (gold in a whole section, and so on) are unchanged, and now sit beside the level instead of replacing it.
+- XP is worked out from what people have already done, so everyone starts at the level they've earned, and a level never goes down.
+
+## What's new in 3.9.0
+
+- Reminders: 8pm if a daily challenge isn't finished, and 10am on Sunday if fewer than 2 of the weekly actor's films have been watched. Each has its own switch in Settings, and times are each person's own local time.
+- They stay hidden until the reminder sender is set up, so this version is safe to upload first.
+
+### Setting up reminders (once)
+1. Cloudflare > Workers KV: create one called `reminders`.
+2. Workers & Pages > Create application > Hello World. Name it `movie-reminders` and deploy. Then Edit code, delete everything, paste `Reminders code to paste.txt`, deploy.
+3. In that Worker, Bindings > Add binding > KV namespace. Variable name `KV`, namespace `reminders`.
+4. Settings > Triggers > Cron Triggers: add `0-7,30-37 * * * *`.
+5. Open the Worker's link. It shows a tick for each part that works.
+6. In GitHub, next to index.html, create `reminders.txt` holding only that link. Uploading new versions won't touch it.
+
+The free plan covers about 64 phones with reminders on. For more, raise the minutes in the cron trigger.
+
+## What's new in 3.8.0
+
+- Rank a series as a whole or season by season. Everyone is asked once after updating, and there is a switch in Settings. Season rankings are kept when you swap.
+- The cross on the Friends page only clears the notification. Films a friend picked for you stay on the Games page.
+- Searches forgive spelling mistakes, everywhere you can search, including the live games.
+- Autocorrect and predictive text are off in the live games and every search box.
 
 ## What's new in 3.7.0
 - The weekly challenge has a button for every film that actor's been in.
